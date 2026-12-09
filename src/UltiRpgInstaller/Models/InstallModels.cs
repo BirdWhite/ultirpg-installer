@@ -5,7 +5,7 @@ namespace UltiRpgInstaller.Models;
 public sealed class InstallOptions
 {
     public string MinecraftDirectory { get; init; } = string.Empty;
-    public int RamGb { get; init; } = 4;
+    public int RamGb { get; init; } = 8;
     public bool AddServerEntry { get; init; } = true;
     public IReadOnlyList<ModEntry> SelectedMods { get; init; } = [];
     public IReadOnlyList<ModEntry> DeselectedMods { get; init; } = [];

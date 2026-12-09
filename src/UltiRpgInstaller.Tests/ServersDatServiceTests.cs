@@ -25,7 +25,7 @@ public sealed class ServersDatServiceTests : IDisposable
         existingServer.Set("acceptTextures", new NbtScalarTag<sbyte>(NbtTagType.Byte, 1));
         existingList.Items.Add(existingServer);
         existingRoot.Set("servers", existingList);
-        await File.WriteAllBytesAsync(serversDatPath, NbtDocument.WriteUncompressed(string.Empty, existingRoot));
+        File.WriteAllBytes(serversDatPath, NbtDocument.WriteUncompressed(string.Empty, existingRoot));
 
         var service = new ServersDatService();
 
@@ -37,7 +37,7 @@ public sealed class ServersDatServiceTests : IDisposable
         bool addedAgain = await service.EnsureServerEntryAsync(_tempDir, "얼티메이트 RPG", "PLAY.ULTIRPG.KR");
         Assert.False(addedAgain);
 
-        (_, NbtCompoundTag readRoot) = NbtDocument.ReadUncompressed(await File.ReadAllBytesAsync(serversDatPath));
+        (_, NbtCompoundTag readRoot) = NbtDocument.ReadUncompressed(File.ReadAllBytes(serversDatPath));
         NbtListTag servers = readRoot.GetList("servers")!;
         Assert.Equal(2, servers.Items.Count);
 

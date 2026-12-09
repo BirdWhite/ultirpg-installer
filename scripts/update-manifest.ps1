@@ -41,9 +41,8 @@ $modDefinitions = @(
     @{ id = "ferrite-core"; name = "FerriteCore"; description = "클라이언트 메모리(RAM) 사용량 절감"; category = "optimization"; defaultEnabled = $true },
     @{ id = "modmenu"; name = "Mod Menu"; description = "설치된 모드 목록 및 설정 화면 제공"; category = "optimization"; defaultEnabled = $true },
 
-    @{ id = "iris"; name = "Iris Shaders"; description = "Sodium 호환 셰이더 지원"; category = "optional"; defaultEnabled = $false },
-    @{ id = "journeymap"; name = "JourneyMap"; description = "실시간 미니맵 및 월드맵"; category = "optional"; defaultEnabled = $false },
-    @{ id = "imblocker-original"; name = "IMBlocker"; description = "전투·이동 중 한영 전환 방지"; category = "optional"; defaultEnabled = $false }
+    @{ id = "iris"; name = "Iris Shaders"; description = "Sodium 호환 셰이더 지원"; category = "optional"; defaultEnabled = $true },
+    @{ id = "journeymap"; name = "JourneyMap"; description = "실시간 미니맵 및 월드맵"; category = "optional"; defaultEnabled = $true }
 )
 
 $tempDir = Join-Path ([System.IO.Path]::GetTempPath()) ("ultirpg-manifest-" + [System.Guid]::NewGuid().ToString("N"))
@@ -128,7 +127,7 @@ $manifest = [ordered]@{
         id           = "ultirpg"
         name         = "얼티메이트 RPG"
         gameDirName  = "UltiRPG"
-        defaultRamGb = 4
+        defaultRamGb = 8
     }
     server              = [ordered]@{
         name    = $ServerName

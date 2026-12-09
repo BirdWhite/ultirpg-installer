@@ -19,7 +19,11 @@ public sealed class ModInstallerServiceTests : IDisposable
     public async Task InstallAsync_DownloadsVerifiesSkipsAndRemovesDeselectedMods()
     {
         byte[] modBytes = Encoding.UTF8.GetBytes("fake-mod-jar-payload");
-        string sha256 = Convert.ToHexStringLower(SHA256.HashData(modBytes));
+        string sha256;
+        using (var sha = SHA256.Create())
+        {
+            sha256 = BitConverter.ToString(sha.ComputeHash(modBytes)).Replace("-", "").ToLowerInvariant();
+        }
 
         int downloadCount = 0;
         var handler = new StubHttpMessageHandler(_ =>
@@ -56,7 +60,7 @@ public sealed class ModInstallerServiceTests : IDisposable
 
         string modsDir = Path.Combine(_tempDir, "mods");
         Directory.CreateDirectory(modsDir);
-        await File.WriteAllBytesAsync(Path.Combine(modsDir, "iris.jar"), modBytes);
+        File.WriteAllBytes(Path.Combine(modsDir, "iris.jar"), modBytes);
 
         // First run: downloads sodium.jar and deletes deselected iris.jar
         await service.InstallAsync(_tempDir, [selectedMod], [optionalMod], []);

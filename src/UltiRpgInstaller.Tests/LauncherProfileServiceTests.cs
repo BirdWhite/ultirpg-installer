@@ -32,7 +32,7 @@ public sealed class LauncherProfileServiceTests : IDisposable
           "version": 3
         }
         """;
-        await File.WriteAllTextAsync(profilesPath, initialJson);
+        File.WriteAllText(profilesPath, initialJson);
 
         var service = new LauncherProfileService();
         var config = new ProfileConfig
@@ -53,7 +53,7 @@ public sealed class LauncherProfileServiceTests : IDisposable
         Assert.True(Directory.Exists(gameDir));
         Assert.NotEmpty(Directory.GetFiles(_tempDir, "launcher_profiles.json.bak.*"));
 
-        JsonObject root = JsonNode.Parse(await File.ReadAllTextAsync(profilesPath))!.AsObject();
+        JsonObject root = JsonNode.Parse(File.ReadAllText(profilesPath))!.AsObject();
         Assert.True(root["settings"]!["keepLauncherOpen"]!.GetValue<bool>());
         Assert.Equal("Latest Release", root["profiles"]!["vanilla-1211"]!["name"]!.GetValue<string>());
 
@@ -79,7 +79,7 @@ public sealed class LauncherProfileServiceTests : IDisposable
 
         string profilesPath = Path.Combine(_tempDir, "launcher_profiles.json");
         Assert.True(File.Exists(profilesPath));
-        JsonObject root = JsonNode.Parse(await File.ReadAllTextAsync(profilesPath))!.AsObject();
+        JsonObject root = JsonNode.Parse(File.ReadAllText(profilesPath))!.AsObject();
         Assert.Equal(gameDir, root["profiles"]!["ultirpg"]!["gameDir"]!.GetValue<string>());
     }
 

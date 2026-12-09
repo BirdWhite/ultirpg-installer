@@ -1,77 +1,48 @@
 using System.IO;
-using System.Net.Http;
+using System.Reflection;
+using System.Text;
 using System.Text.Json;
 using UltiRpgInstaller.Constants;
 using UltiRpgInstaller.Models;
 
 namespace UltiRpgInstaller.Services;
 
-public sealed record ManifestLoadResult(
-    ModManifest Manifest,
-    string SourceLabel,
-    bool IsLocalFallback,
-    string? WarningMessage);
-
 public sealed class ManifestService
 {
+    public const string EmbeddedManifestResourceName = "UltiRpgInstaller.manifest.mods.json";
+
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
         PropertyNameCaseInsensitive = true
     };
 
-    private readonly HttpClient _httpClient;
-
-    public ManifestService(HttpClient httpClient)
-    {
-        _httpClient = httpClient;
-    }
-
-    public async Task<ManifestLoadResult> LoadManifestAsync(
-        string? explicitSource = null,
+    public async Task<ModManifest> LoadManifestAsync(
+        string? explicitFilePath = null,
         CancellationToken ct = default)
     {
-        string? overrideSource = !string.IsNullOrWhiteSpace(explicitSource)
-            ? explicitSource.Trim()
+        string? overridePath = !string.IsNullOrWhiteSpace(explicitFilePath)
+            ? explicitFilePath!.Trim()
             : Environment.GetEnvironmentVariable(AppConstants.ManifestPathEnvVar)?.Trim();
 
-        if (!string.IsNullOrWhiteSpace(overrideSource))
+        string json;
+        if (!string.IsNullOrWhiteSpace(overridePath))
         {
-            ModManifest manifest = await LoadFromExplicitSourceAsync(overrideSource, ct).ConfigureAwait(false);
-            ValidateManifest(manifest);
-            return new ManifestLoadResult(manifest, $"지정 경로 ({overrideSource})", IsLocalFallback: true, WarningMessage: null);
-        }
-
-        try
-        {
-            using var request = new HttpRequestMessage(HttpMethod.Get, AppConstants.DefaultManifestUrl);
-            request.Headers.TryAddWithoutValidation("User-Agent", AppConstants.UserAgent);
-            using HttpResponseMessage response = await _httpClient.SendAsync(request, ct).ConfigureAwait(false);
-            response.EnsureSuccessStatusCode();
-
-            string json = await response.Content.ReadAsStringAsync(ct).ConfigureAwait(false);
-            ModManifest manifest = ParseManifest(json);
-            ValidateManifest(manifest);
-            return new ManifestLoadResult(manifest, "원격 GitHub 매니페스트", IsLocalFallback: false, WarningMessage: null);
-        }
-        catch (Exception remoteEx) when (remoteEx is HttpRequestException or TaskCanceledException or JsonException or InvalidDataException)
-        {
-            string? fallbackPath = FindLocalFallbackManifestPath();
-            if (fallbackPath is null)
+            string resolvedPath = overridePath!;
+            if (!File.Exists(resolvedPath))
             {
-                throw new InvalidOperationException(
-                    $"원격 매니페스트를 불러오지 못했고 로컬 대체 파일도 찾지 못했습니다. ({remoteEx.Message})",
-                    remoteEx);
+                throw new FileNotFoundException($"지정한 매니페스트 파일을 찾을 수 없습니다: {resolvedPath}", resolvedPath);
             }
 
-            string json = await File.ReadAllTextAsync(fallbackPath, ct).ConfigureAwait(false);
-            ModManifest manifest = ParseManifest(json);
-            ValidateManifest(manifest);
-            return new ManifestLoadResult(
-                manifest,
-                $"로컬 대체 파일 ({fallbackPath})",
-                IsLocalFallback: true,
-                WarningMessage: $"원격 매니페스트 연결에 실패해 로컬 파일을 불러왔습니다: {remoteEx.Message}");
+            json = await FileCompat.ReadAllTextAsync(resolvedPath, ct).ConfigureAwait(false);
         }
+        else
+        {
+            json = await ReadEmbeddedManifestAsync(ct).ConfigureAwait(false);
+        }
+
+        ModManifest manifest = ParseManifest(json);
+        ValidateManifest(manifest);
+        return manifest;
     }
 
     public static ModManifest ParseManifest(string json)
@@ -85,49 +56,16 @@ public sealed class ManifestService
         return manifest;
     }
 
-    private async Task<ModManifest> LoadFromExplicitSourceAsync(string source, CancellationToken ct)
+    private static async Task<string> ReadEmbeddedManifestAsync(CancellationToken ct)
     {
-        if (Uri.TryCreate(source, UriKind.Absolute, out Uri? uri)
-            && (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps))
-        {
-            using var request = new HttpRequestMessage(HttpMethod.Get, uri);
-            request.Headers.TryAddWithoutValidation("User-Agent", AppConstants.UserAgent);
-            using HttpResponseMessage response = await _httpClient.SendAsync(request, ct).ConfigureAwait(false);
-            response.EnsureSuccessStatusCode();
-            string json = await response.Content.ReadAsStringAsync(ct).ConfigureAwait(false);
-            return ParseManifest(json);
-        }
+        Assembly assembly = typeof(ManifestService).Assembly;
+        using Stream stream = assembly.GetManifestResourceStream(EmbeddedManifestResourceName)
+            ?? throw new InvalidOperationException(
+                $"내장 매니페스트 리소스('{EmbeddedManifestResourceName}')를 찾을 수 없습니다.");
 
-        if (!File.Exists(source))
-        {
-            throw new FileNotFoundException($"지정한 매니페스트 파일을 찾을 수 없습니다: {source}", source);
-        }
-
-        string fileJson = await File.ReadAllTextAsync(source, ct).ConfigureAwait(false);
-        return ParseManifest(fileJson);
-    }
-
-    private static string? FindLocalFallbackManifestPath()
-    {
-        DirectoryInfo? dir = new(AppContext.BaseDirectory);
-        for (int i = 0; i < 8 && dir is not null; i++)
-        {
-            string direct = Path.Combine(dir.FullName, "mods.json");
-            if (File.Exists(direct))
-            {
-                return direct;
-            }
-
-            string underManifest = Path.Combine(dir.FullName, "manifest", "mods.json");
-            if (File.Exists(underManifest))
-            {
-                return underManifest;
-            }
-
-            dir = dir.Parent;
-        }
-
-        return null;
+        using var reader = new StreamReader(stream, Encoding.UTF8, detectEncodingFromByteOrderMarks: true);
+        ct.ThrowIfCancellationRequested();
+        return await reader.ReadToEndAsync().ConfigureAwait(false);
     }
 
     private static void ValidateManifest(ModManifest manifest)

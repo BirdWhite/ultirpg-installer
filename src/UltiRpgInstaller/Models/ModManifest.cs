@@ -41,7 +41,7 @@ public sealed class ProfileConfig
     public string GameDirName { get; set; } = "UltiRPG";
 
     [JsonPropertyName("defaultRamGb")]
-    public int DefaultRamGb { get; set; } = 4;
+    public int DefaultRamGb { get; set; } = 8;
 }
 
 public sealed class ServerConfig

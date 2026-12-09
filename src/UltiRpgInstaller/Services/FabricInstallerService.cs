@@ -39,7 +39,7 @@ public sealed class FabricInstallerService
         using HttpResponseMessage response = await _httpClient.SendAsync(request, ct).ConfigureAwait(false);
         response.EnsureSuccessStatusCode();
 
-        string profileJson = await response.Content.ReadAsStringAsync(ct).ConfigureAwait(false);
+        string profileJson = await response.Content.ReadAsStringAsync().ConfigureAwait(false);
         using JsonDocument doc = JsonDocument.Parse(profileJson);
 
         if (!doc.RootElement.TryGetProperty("id", out JsonElement idElement) ||
@@ -53,7 +53,7 @@ public sealed class FabricInstallerService
         Directory.CreateDirectory(versionDir);
 
         string jsonPath = Path.Combine(versionDir, $"{versionId}.json");
-        await File.WriteAllTextAsync(jsonPath, profileJson, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false), ct)
+        await FileCompat.WriteAllTextAsync(jsonPath, profileJson, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false), ct)
             .ConfigureAwait(false);
 
         string dummyJarPath = Path.Combine(versionDir, $"{versionId}.jar");
@@ -79,6 +79,6 @@ public sealed class FabricInstallerService
             writer.Write("Manifest-Version: 1.0\r\nCreated-By: UltiRpgInstaller\r\n");
         }
 
-        File.Move(tempPath, jarPath, overwrite: true);
+        FileCompat.MoveOverwrite(tempPath, jarPath);
     }
 }

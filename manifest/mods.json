@@ -7,7 +7,7 @@
                     "id":  "ultirpg",
                     "name":  "얼티메이트 RPG",
                     "gameDirName":  "UltiRPG",
-                    "defaultRamGb":  4
+                    "defaultRamGb":  8
                 },
     "server":  {
                    "name":  "얼티메이트 RPG",
@@ -123,7 +123,7 @@
                      "name":  "Iris Shaders",
                      "description":  "Sodium 호환 셰이더 지원",
                      "category":  "optional",
-                     "defaultEnabled":  false,
+                     "defaultEnabled":  true,
                      "version":  "1.8.14-beta.1+1.21.1-fabric",
                      "filename":  "iris-fabric-1.8.14-beta.1+mc1.21.1.jar",
                      "url":  "https://cdn.modrinth.com/data/YL57xq9U/versions/bAo1Qhte/iris-fabric-1.8.14-beta.1%2Bmc1.21.1.jar",
@@ -136,26 +136,13 @@
                      "name":  "JourneyMap",
                      "description":  "실시간 미니맵 및 월드맵",
                      "category":  "optional",
-                     "defaultEnabled":  false,
+                     "defaultEnabled":  true,
                      "version":  "1.21.1-6.0.11+fabric",
                      "filename":  "journeymap-fabric-1.21.1-6.0.11.jar",
                      "url":  "https://cdn.modrinth.com/data/lfHFW1mp/versions/HU2zWdvh/journeymap-fabric-1.21.1-6.0.11.jar",
                      "size":  4373987,
                      "sha256":  "3abd00e00ddbbd5e041e396a6a273c8c7b80dae56d31eaed7b1b994661027998",
                      "sha512":  "069420f31cd57422ba3ae749ff2108240a887b9cb9f158601d6fc3fdd6b5a9d6bb945a42d49db9e12520c31d30b7b0fbf6e2c62b2e1744dbfee9384f15114e23"
-                 },
-                 {
-                     "id":  "imblocker-original",
-                     "name":  "IMBlocker",
-                     "description":  "전투·이동 중 한영 전환 방지",
-                     "category":  "optional",
-                     "defaultEnabled":  false,
-                     "version":  "5.6.3",
-                     "filename":  "IMBlocker-5.6.3-fabric+1.17-1.21.8.jar",
-                     "url":  "https://cdn.modrinth.com/data/WMDesFsZ/versions/SeLiqCcI/IMBlocker-5.6.3-fabric%2B1.17-1.21.8.jar",
-                     "size":  233621,
-                     "sha256":  "6a9049c62c55c8a29d6c35ed151175f6c5e3c3bf3867a2a9de7b51c2eb6a00b8",
-                     "sha512":  "c10cea36fc8322123ebeccb2350e2a78e760e1b43cd928cf3bfe681a8c96c22055e4de7818002fd349561b31c04c9e5590d64e9c6418c0d1c74950d4bd59c291"
                  }
              ],
     "files":  [

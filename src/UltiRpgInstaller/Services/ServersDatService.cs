@@ -28,7 +28,7 @@ public sealed class ServersDatService
 
         if (File.Exists(serversDatPath))
         {
-            byte[] existingBytes = await File.ReadAllBytesAsync(serversDatPath, ct).ConfigureAwait(false);
+            byte[] existingBytes = await FileCompat.ReadAllBytesAsync(serversDatPath, ct).ConfigureAwait(false);
             (rootName, root) = NbtDocument.ReadUncompressed(existingBytes);
         }
         else
@@ -70,8 +70,8 @@ public sealed class ServersDatService
 
         byte[] outputBytes = NbtDocument.WriteUncompressed(rootName, root);
         string tempPath = serversDatPath + ".tmp";
-        await File.WriteAllBytesAsync(tempPath, outputBytes, ct).ConfigureAwait(false);
-        File.Move(tempPath, serversDatPath, overwrite: true);
+        await FileCompat.WriteAllBytesAsync(tempPath, outputBytes, ct).ConfigureAwait(false);
+        FileCompat.MoveOverwrite(tempPath, serversDatPath);
 
         log?.Report($"servers.dat에 '{normalizedName}' ({normalizedAddress}) 서버를 추가했습니다.");
         return true;

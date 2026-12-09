@@ -84,29 +84,6 @@
                             FontSize="13"
                             Foreground="#9AA5BC" />
                     </StackPanel>
-
-                    <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right">
-                        <Border
-                            Padding="10,4"
-                            CornerRadius="6"
-                            Background="#202636"
-                            BorderBrush="#333C54"
-                            BorderThickness="1">
-                            <TextBlock
-                                Text="{Binding ManifestSourceLabel}"
-                                FontSize="12"
-                                Foreground="#B8C4DC" />
-                        </Border>
-                        <ui:Button
-                            Content="매니페스트 새로고침"
-                            Margin="0,6,0,0"
-                            Padding="10,4"
-                            FontSize="11"
-                            Appearance="Secondary"
-                            HorizontalAlignment="Right"
-                            IsEnabled="{Binding IsInstalling, Converter={StaticResource InverseBool}}"
-                            Command="{Binding LoadManifestCommand}" />
-                    </StackPanel>
                 </Grid>
             </Border>
 
@@ -127,12 +104,12 @@
                 </ui:InfoBar>
 
                 <ui:InfoBar
-                    Title="매니페스트 안내"
-                    Message="{Binding ManifestWarningMessage}"
-                    Severity="Informational"
+                    Title="오류"
+                    Message="{Binding ManifestErrorMessage}"
+                    Severity="Error"
                     IsClosable="True"
                     IsOpen="True"
-                    Visibility="{Binding ManifestWarningMessage, Converter={StaticResource StringToVis}}"
+                    Visibility="{Binding ManifestErrorMessage, Converter={StaticResource StringToVis}}"
                     Margin="0,0,0,4" />
             </StackPanel>
 
@@ -191,22 +168,28 @@
                                 TextWrapping="Wrap"
                                 Margin="0,0,0,12" />
 
-                            <TextBlock
-                                Text="할당 메모리 (JVM 최대 RAM)"
-                                FontSize="12"
-                                Foreground="#AAB4C8"
-                                Margin="0,0,0,4" />
+                            <Grid Margin="0,0,0,4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    Grid.Column="0"
+                                    Text="할당 메모리 (JVM 최대 RAM)"
+                                    FontSize="12"
+                                    Foreground="#AAB4C8" />
+                                <TextBlock
+                                    Grid.Column="1"
+                                    Text="{Binding SystemMemorySummary}"
+                                    FontSize="11"
+                                    Foreground="#7E8BA4" />
+                            </Grid>
                             <ComboBox
                                 ItemsSource="{Binding RamOptions}"
-                                SelectedItem="{Binding SelectedRamGb}"
+                                SelectedItem="{Binding SelectedRamOption}"
+                                DisplayMemberPath="Label"
                                 IsEnabled="{Binding IsInstalling, Converter={StaticResource InverseBool}}"
-                                Margin="0,0,0,12">
-                                <ComboBox.ItemTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding StringFormat={}{0} GB (권장)}" />
-                                    </DataTemplate>
-                                </ComboBox.ItemTemplate>
-                            </ComboBox>
+                                Margin="0,0,0,12" />
 
                             <CheckBox
                                 Content="멀티플레이 서버 목록(servers.dat) 자동 추가"
@@ -318,14 +301,14 @@
                                     </ItemsControl.ItemTemplate>
                                 </ItemsControl>
 
-                                <!-- Optimization Mods -->
+                                <!-- Optional Mods -->
                                 <TextBlock
-                                    Text="최적화 모드 (권장 · 기본 활성화)"
+                                    Text="선택 모드 (기본 활성화 · 취향에 따라 해제 가능)"
                                     FontSize="12"
                                     FontWeight="Bold"
-                                    Foreground="#7EE2B8"
+                                    Foreground="#F5C37A"
                                     Margin="0,0,0,6" />
-                                <ItemsControl ItemsSource="{Binding OptimizationMods}" Margin="0,0,0,14">
+                                <ItemsControl ItemsSource="{Binding OptionalMods}" Margin="0,0,0,14">
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
                                             <Border
@@ -363,14 +346,14 @@
                                     </ItemsControl.ItemTemplate>
                                 </ItemsControl>
 
-                                <!-- Optional Mods -->
+                                <!-- Optimization Mods -->
                                 <TextBlock
-                                    Text="선택 모드 (취향에 따라 선택)"
+                                    Text="최적화 모드 (권장 · 기본 활성화)"
                                     FontSize="12"
                                     FontWeight="Bold"
-                                    Foreground="#F5C37A"
+                                    Foreground="#7EE2B8"
                                     Margin="0,0,0,6" />
-                                <ItemsControl ItemsSource="{Binding OptionalMods}">
+                                <ItemsControl ItemsSource="{Binding OptimizationMods}">
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
                                             <Border

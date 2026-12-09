@@ -26,7 +26,7 @@
 | `id` | `string` | `launcher_profiles.json` 내 프로필 키 (기본 `"ultirpg"`) |
 | `name` | `string` | 런처에 표시될 프로필 이름 (예: `"얼티메이트 RPG"`) |
 | `gameDirName` | `string` | `.minecraft` 하위 독립 폴더명 (예: `"UltiRPG"`) |
-| `defaultRamGb` | `number` | UI 기본 선택 RAM(GB) (기본 `4`) |
+| `defaultRamGb` | `number` | UI 기본 선택 RAM(GB) (기본 `8`) |
 
 ---
 
@@ -58,7 +58,7 @@
 ### 카테고리별 동작 규칙
 - **`required`**: 필수 모드. 체크박스가 항상 선택 상태로 잠겨 있어 해제할 수 없습니다.
 - **`optimization`**: 최적화 권장 모드. 기본 체크(`defaultEnabled: true`) 상태로 표시되며 유저가 원하면 해제할 수 있습니다.
-- **`optional`**: 선택 모드. 기본 미체크(`defaultEnabled: false`) 상태로 표시되며 유저가 취향에 따라 선택합니다.
+- **`optional`**: 선택 모드. 기본 체크(`defaultEnabled: true`) 상태로 표시되며 유저가 취향에 따라 해제할 수 있습니다.
 
 ---
 

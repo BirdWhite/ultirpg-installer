@@ -11,15 +11,13 @@ powershell -ExecutionPolicy Bypass -File .\scripts\update-manifest.ps1
 
 ---
 
-## 2. 테스트 후 모드 추가·교체·삭제 (`.exe` 재빌드 불필요)
+## 2. 모드 구성이나 서버 주소 변경 후 재배포
 
-이미 유저에게 배포된 `UltiRpgInstaller.exe`는 실행할 때마다 `main` 브랜치의 `manifest/mods.json`을 원격으로 불러옵니다.
+`manifest/mods.json`은 빌드 시 `.exe` 내부에 내장됩니다.
 
-1. `manifest/mods.json`에서 모드를 추가·수정·제거합니다. (또는 `scripts/update-manifest.ps1`의 모드 목록을 수정 후 실행)
+1. `manifest/mods.json`에서 서버 주소(`server.address`)나 모드를 수정합니다. (또는 `scripts/update-manifest.ps1` 실행)
 2. 변경된 `manifest/mods.json`을 `main` 브랜치에 커밋하고 푸시합니다.
-3. 유저가 설치기를 다시 실행하면 자동으로 갱신된 모드 구성을 받아 설치합니다.
-
-> **주의:** `mods/` 안의 구버전 `.jar`를 직접 교체한 경우, 기존에 설치했던 유저에게 안내하거나 `scripts/update-manifest.ps1`로 새 버전을 등록한 뒤 안내해 주세요.
+3. 새 태그(`v1.0.1` 등)를 푸시해 GitHub Releases에서 새 `UltiRpgInstaller.exe`를 발급받거나 로컬에서 다시 빌드합니다.
 
 ---
 
@@ -39,13 +37,13 @@ git push origin v1.0.0
 
 릴리즈가 완료되면 `https://github.com/BirdWhite/ultirpg-installer/releases/latest`에서 `UltiRpgInstaller.exe`를 내려받을 수 있습니다.
 
-### 로컬 단일 `.exe` 수동 퍼블리시 (검증용)
+### 로컬 단일 `.exe` 수동 빌드 (검증용)
 
 ```powershell
-dotnet publish src/UltiRpgInstaller/UltiRpgInstaller.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -p:DebugSymbols=false -o publish/win-x64
+dotnet build src/UltiRpgInstaller.sln -c Release -p:DebugType=none -p:DebugSymbols=false
 ```
 
-생성된 `publish/win-x64/UltiRpgInstaller.exe`는 `.NET` 런타임이 설치되지 않은 Windows 10/11 PC에서도 바로 실행됩니다.
+빌드 후 `src/UltiRpgInstaller/bin/Release/net48/UltiRpgInstaller.exe`는 `Costura.Fody`로 의존 DLL이 모두 통합되어 있으므로, 별도 `.NET` 런타임이나 옆의 `.dll`/`.config` 파일 없이 **이 `.exe` 파일 하나만** Windows 10/11 PC에서 바로 실행할 수 있습니다.
 
 ---
 

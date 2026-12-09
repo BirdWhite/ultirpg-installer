@@ -4,7 +4,6 @@ using System.IO;
 using System.Net.Http;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using Microsoft.Win32;
 using UltiRpgInstaller.Models;
 using UltiRpgInstaller.Services;
 
@@ -20,6 +19,7 @@ public sealed partial class MainViewModel : ObservableObject
     private readonly ModInstallerService _modService;
     private readonly ServersDatService _serversDatService;
     private readonly string? _explicitManifestSource;
+    private readonly double _totalRamGiB;
 
     private ModManifest? _manifest;
     private CancellationTokenSource? _installCts;
@@ -32,12 +32,20 @@ public sealed partial class MainViewModel : ObservableObject
         {
             Timeout = TimeSpan.FromMinutes(10)
         };
-        _manifestService = new ManifestService(_httpClient);
+        _manifestService = new ManifestService();
         _pathService = new MinecraftPathService();
         _fabricService = new FabricInstallerService(_httpClient);
         _profileService = new LauncherProfileService();
         _modService = new ModInstallerService(_httpClient);
         _serversDatService = new ServersDatService();
+
+        _totalRamGiB = SystemMemoryService.GetTotalPhysicalMemoryGiB();
+        RamOptions = SystemMemoryService.BuildRamOptions(_totalRamGiB);
+        SystemMemorySummary = $"시스템 메모리: {Math.Round(_totalRamGiB):F0} GB";
+        selectedRamOption = SystemMemoryService.SelectDefaultRamOption(
+            RamOptions,
+            _totalRamGiB,
+            SystemMemoryService.RecommendedRamGb);
 
         minecraftDirectory = _pathService.GetDefaultMinecraftPath();
         ValidateDirectory();
@@ -48,7 +56,8 @@ public sealed partial class MainViewModel : ObservableObject
     public ObservableCollection<ModItemViewModel> OptimizationMods { get; } = [];
     public ObservableCollection<ModItemViewModel> OptionalMods { get; } = [];
     public ObservableCollection<string> LogEntries { get; } = [];
-    public IReadOnlyList<int> RamOptions { get; } = [4, 6, 8, 10, 12];
+    public IReadOnlyList<RamOption> RamOptions { get; }
+    public string SystemMemorySummary { get; }
 
     [ObservableProperty]
     private string serverTitle = "얼티메이트 RPG";
@@ -57,10 +66,7 @@ public sealed partial class MainViewModel : ObservableObject
     private string versionSummary = "Minecraft 1.21.1 · Fabric 준비 중...";
 
     [ObservableProperty]
-    private string manifestSourceLabel = "매니페스트 불러오는 중...";
-
-    [ObservableProperty]
-    private string? manifestWarningMessage;
+    private string? manifestErrorMessage;
 
     [ObservableProperty]
     private string minecraftDirectory;
@@ -75,7 +81,9 @@ public sealed partial class MainViewModel : ObservableObject
     private bool isLauncherRunning;
 
     [ObservableProperty]
-    private int selectedRamGb = 4;
+    private RamOption selectedRamOption;
+
+    public int SelectedRamGb => SelectedRamOption.Gigabytes;
 
     [ObservableProperty]
     private bool addServerEntry = true;
@@ -115,28 +123,29 @@ public sealed partial class MainViewModel : ObservableObject
     partial void OnIsInstallingChanged(bool value) => OnPropertyChanged(nameof(CanStartInstall));
     partial void OnIsPathValidChanged(bool value) => OnPropertyChanged(nameof(CanStartInstall));
 
-    [RelayCommand]
-    public async Task LoadManifestAsync()
+    public async Task InitializeAsync()
     {
         IsManifestLoading = true;
-        ManifestWarningMessage = null;
-        AppendLog("모드 매니페스트를 불러오는 중...");
+        ManifestErrorMessage = null;
 
         try
         {
-            ManifestLoadResult result = await _manifestService.LoadManifestAsync(_explicitManifestSource);
-            _manifest = result.Manifest;
+            ModManifest manifest = await _manifestService.LoadManifestAsync(_explicitManifestSource);
+            _manifest = manifest;
 
             ServerTitle = string.IsNullOrWhiteSpace(_manifest.Profile.Name)
                 ? "얼티메이트 RPG"
                 : _manifest.Profile.Name;
             VersionSummary = $"Minecraft {_manifest.MinecraftVersion} · Fabric {_manifest.FabricLoaderVersion}";
-            ManifestSourceLabel = result.SourceLabel;
-            ManifestWarningMessage = result.WarningMessage;
 
-            if (RamOptions.Contains(_manifest.Profile.DefaultRamGb))
+            SelectedRamOption = SystemMemoryService.SelectDefaultRamOption(
+                RamOptions,
+                _totalRamGiB,
+                _manifest.Profile.DefaultRamGb);
+
+            if (_totalRamGiB <= 9.0)
             {
-                SelectedRamGb = _manifest.Profile.DefaultRamGb;
+                AppendLog($"시스템 메모리({Math.Round(_totalRamGiB):F0} GB) 안정성을 위해 할당 RAM이 {SelectedRamGb} GB로 자동 설정되었습니다.");
             }
 
             ServerAddressLabel = string.IsNullOrWhiteSpace(_manifest.Server.Address)
@@ -164,14 +173,13 @@ public sealed partial class MainViewModel : ObservableObject
                 }
             }
 
-            AppendLog($"매니페스트 로드 완료 ({_manifest.Mods.Count}개 모드, {result.SourceLabel})");
+            AppendLog($"설치 구성 준비 완료 ({_manifest.Mods.Count}개 모드)");
             ProgressStatusText = "설치 준비 완료";
         }
         catch (Exception ex)
         {
-            ManifestSourceLabel = "로드 실패";
-            ManifestWarningMessage = $"매니페스트를 불러오지 못했습니다: {ex.Message}";
-            ProgressStatusText = "매니페스트 로드 실패";
+            ManifestErrorMessage = $"설치 구성을 불러오지 못했습니다: {ex.Message}";
+            ProgressStatusText = "설치 구성 로드 실패";
             AppendLog($"[오류] {ex.Message}");
         }
         finally
@@ -184,17 +192,19 @@ public sealed partial class MainViewModel : ObservableObject
     [RelayCommand]
     private void BrowseMinecraftPath()
     {
-        var dialog = new OpenFolderDialog
+        using var dialog = new System.Windows.Forms.FolderBrowserDialog
         {
-            Title = ".minecraft 폴더 선택",
-            InitialDirectory = Directory.Exists(MinecraftDirectory)
+            Description = ".minecraft 폴더 선택",
+            SelectedPath = Directory.Exists(MinecraftDirectory)
                 ? MinecraftDirectory
-                : Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData)
+                : Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+            ShowNewFolderButton = true
         };
 
-        if (dialog.ShowDialog() == true && !string.IsNullOrWhiteSpace(dialog.FolderName))
+        if (dialog.ShowDialog() == System.Windows.Forms.DialogResult.OK &&
+            !string.IsNullOrWhiteSpace(dialog.SelectedPath))
         {
-            MinecraftDirectory = dialog.FolderName;
+            MinecraftDirectory = dialog.SelectedPath;
         }
     }
 

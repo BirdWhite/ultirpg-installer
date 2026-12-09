@@ -4,12 +4,12 @@ Minecraft 1.21.1 (`얼티메이트 RPG` · Fabric) 서버 유저를 위한 Windo
 
 ---
 
-## 1. 핵심 구조: 중계기 설치기 + 버전 고정 원격 매니페스트
+## 1. 핵심 구조: 내장 매니페스트 + Modrinth 실시간 다운로드
 
 - **설치기 `.exe` 내부에 `.jar` 모드를 포함하지 않습니다.**
-- 설치기는 실행 시 GitHub 원격 매니페스트(`https://raw.githubusercontent.com/BirdWhite/ultirpg-installer/main/manifest/mods.json`)를 읽어 pinned된 Fabric Loader 버전, 모드 목록, Modrinth CDN 다운로드 URL, SHA-256 해시, 서버 주소를 가져옵니다.
-- 일회성 시즌 서버 운영에 맞춰 **Fabric Loader 및 모든 모드 버전을 안정 버전으로 고정(pin)**하되, 테스트 후 모드 교체·서버 주소 변경이 필요하면 `manifest/mods.json`만 수정해 커밋하면 설치기 재배포 없이 즉시 반영됩니다.
-- 시즌 동안 단일 `.exe` 링크를 그대로 배포하는 운영 모델이므로 설치기 자체 버전 체크/업데이트 안내 및 복잡한 실시간 차분 동기화 상태 추적은 두지 않고, 단순하고 견고한 **다운로드 + SHA-256 무결성 검증** 흐름을 유지합니다.
+- `manifest/mods.json`은 빌드 시 설치기 `.exe` 내부 리소스(`EmbeddedResource`)로 함께 포함되며, 설치 시 이 목록을 바탕으로 **Modrinth 공식 CDN**에서 모드를 직접 다운로드합니다.
+- 일회성 시즌 서버 운영에 맞춰 **Fabric Loader 및 모든 모드 버전을 안정 버전으로 고정(pin)**하며, 실행 중 원격 매니페스트를 별도로 조회하지 않아 네트워크 오류나 버전 불일치 없이 즉시 실행됩니다.
+- 단순하고 견고한 **다운로드 + SHA-256 무결성 검증** 흐름을 유지합니다.
 
 ---
 
@@ -17,13 +17,14 @@ Minecraft 1.21.1 (`얼티메이트 RPG` · Fabric) 서버 유저를 위한 Windo
 
 ```text
 ultirpg-installer/
-├── .github/workflows/release.yml   # 태그(v*) 푸시 시 win-x64 단일 .exe 자동 빌드/릴리즈
+├── .github/workflows/release.yml   # 태그(v*) 푸시 시 net48 단일 .exe 자동 빌드/릴리즈
 ├── docs/                           # 프로젝트 기준 문서 (아키텍처, 스키마, 운영 가이드)
-├── manifest/mods.json              # 버전 고정 원격 모드 매니페스트 (운영 소스)
+├── manifest/mods.json              # 버전 고정 모드 매니페스트 (.exe 빌드 시 내장됨)
 ├── scripts/update-manifest.ps1     # Fabric Meta + Modrinth API 조회 및 SHA-256 계산 스크립트
 └── src/
     ├── UltiRpgInstaller.sln
-    ├── UltiRpgInstaller/           # C# WPF (.NET 10, WPF-UI) 클라이언트 설치기
+    ├── UltiRpgInstaller/           # C# WPF (.NET Framework 4.8 + WPF-UI + Costura.Fody) 설치기
+    │   ├── Compatibility/          # net48 호환성 헬퍼
     │   ├── Constants/AppConstants.cs
     │   ├── Models/                 # 매니페스트/옵션/진행률/UI 아이템 모델
     │   ├── Services/               # 매니페스트, 경로, 해시, Fabric, 프로필, 모드, NBT 서비스
@@ -34,14 +35,13 @@ ultirpg-installer/
 
 ---
 
-## 3. 매니페스트 로드 우선순위 (로컬/디버그 Fallback 지원)
+## 3. 매니페스트 로드 우선순위 (로컬 테스트 오버라이드 지원)
 
-`ManifestService`는 다음 순서로 매니페스트를 탐색합니다.
+`ManifestService`는 다음 순서로 매니페스트를 로드합니다.
 
-1. **CLI 인자 (`--manifest <경로 또는 URL>`)**: 로컬 개발/테스트 시 특정 `mods.json` 지정
-2. **환경 변수 (`ULTIRPG_MANIFEST_PATH`)**: 환경 변수 기반 오버라이드
-3. **원격 GitHub Raw URL**: `https://raw.githubusercontent.com/BirdWhite/ultirpg-installer/main/manifest/mods.json`
-4. **로컬 Fallback**: 원격 조회 실패(오프라인 등) 시 실행 파일 위치(`AppContext.BaseDirectory`)에서 상위로 올라가며 `mods.json` 또는 `manifest/mods.json` 탐색 (UI에 로컬 폴백 사용 안내 표시)
+1. **CLI 인자 (`--manifest <파일 경로>`)**: 로컬 개발/테스트 시 특정 `mods.json` 지정
+2. **환경 변수 (`ULTIRPG_MANIFEST_PATH`)**: 환경 변수 기반 로컬 파일 오버라이드
+3. **내장 리소스 (`UltiRpgInstaller.manifest.mods.json`)**: 기본값. `.exe` 빌드 시 `manifest/mods.json`이 어셈블리에 직접 내장되어 별도 통신 없이 즉시 로드됩니다.
 
 ---
 

@@ -161,8 +161,8 @@ public sealed class ModInstallerService
             response.EnsureSuccessStatusCode();
 
             long totalBytes = response.Content.Headers.ContentLength ?? expectedSize;
-            await using (var remoteStream = await response.Content.ReadAsStreamAsync(ct).ConfigureAwait(false))
-            await using (var fileStream = new FileStream(
+            using (var remoteStream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false))
+            using (var fileStream = new FileStream(
                 tempPath,
                 FileMode.Create,
                 FileAccess.Write,
@@ -174,9 +174,9 @@ public sealed class ModInstallerService
                 long receivedBytes = 0;
                 int bytesRead;
 
-                while ((bytesRead = await remoteStream.ReadAsync(buffer, ct).ConfigureAwait(false)) > 0)
+                while ((bytesRead = await remoteStream.ReadAsync(buffer, 0, buffer.Length, ct).ConfigureAwait(false)) > 0)
                 {
-                    await fileStream.WriteAsync(buffer.AsMemory(0, bytesRead), ct).ConfigureAwait(false);
+                    await fileStream.WriteAsync(buffer, 0, bytesRead, ct).ConfigureAwait(false);
                     receivedBytes += bytesRead;
 
                     double itemPct = totalBytes > 0
@@ -202,7 +202,7 @@ public sealed class ModInstallerService
                 throw new InvalidDataException($"'{displayName}' 파일의 해시 검증에 실패했습니다.");
             }
 
-            File.Move(tempPath, destinationPath, overwrite: true);
+            FileCompat.MoveOverwrite(tempPath, destinationPath);
         }
         catch
         {

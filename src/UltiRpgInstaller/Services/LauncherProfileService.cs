@@ -36,7 +36,7 @@ public sealed class LauncherProfileService
             File.Copy(profilesPath, backupPath, overwrite: true);
             log?.Report($"기존 launcher_profiles.json 백업 완료: {backupName}");
 
-            string existingJson = await File.ReadAllTextAsync(profilesPath, ct).ConfigureAwait(false);
+            string existingJson = await FileCompat.ReadAllTextAsync(profilesPath, ct).ConfigureAwait(false);
             root = JsonNode.Parse(existingJson) as JsonObject
                    ?? throw new InvalidDataException("기존 launcher_profiles.json 형식이 올바른 JSON 객체가 아닙니다.");
         }
@@ -78,13 +78,13 @@ public sealed class LauncherProfileService
 
         string outputJson = root.ToJsonString(WriteOptions);
         string tempPath = profilesPath + ".tmp";
-        await File.WriteAllTextAsync(
+        await FileCompat.WriteAllTextAsync(
             tempPath,
             outputJson + Environment.NewLine,
             new UTF8Encoding(encoderShouldEmitUTF8Identifier: false),
             ct).ConfigureAwait(false);
 
-        File.Move(tempPath, profilesPath, overwrite: true);
+        FileCompat.MoveOverwrite(tempPath, profilesPath);
         log?.Report($"런처 프로필 저장 완료: '{profileConfig.Name}' (gameDir: {gameDir}, RAM: {ramGb}G)");
 
         return gameDir;

@@ -1,4 +1,3 @@
-using System.Buffers.Binary;
 using System.IO;
 using System.Text;
 
@@ -173,7 +172,7 @@ public static class NbtDocument
     {
         int len = ReadInt32(s);
         byte[] bytes = new byte[len];
-        ReadExact(s, bytes);
+        ReadExact(s, bytes, len);
         return new NbtScalarTag<byte[]>(NbtTagType.ByteArray, bytes);
     }
 
@@ -225,7 +224,7 @@ public static class NbtDocument
                 break;
             case NbtScalarTag<byte[]> ba:
                 WriteInt32(s, ba.Value.Length);
-                s.Write(ba.Value);
+                s.Write(ba.Value, 0, ba.Value.Length);
                 break;
             case NbtScalarTag<string> str:
                 WriteString(s, str.Value);
@@ -285,88 +284,53 @@ public static class NbtDocument
 
     private static short ReadInt16(Stream s)
     {
-        Span<byte> buf = stackalloc byte[2];
-        ReadExact(s, buf);
-        return BinaryPrimitives.ReadInt16BigEndian(buf);
+        byte[] buf = ReadBigEndianBytes(s, 2);
+        return BitConverter.ToInt16(buf, 0);
     }
 
     private static int ReadInt32(Stream s)
     {
-        Span<byte> buf = stackalloc byte[4];
-        ReadExact(s, buf);
-        return BinaryPrimitives.ReadInt32BigEndian(buf);
+        byte[] buf = ReadBigEndianBytes(s, 4);
+        return BitConverter.ToInt32(buf, 0);
     }
 
     private static long ReadInt64(Stream s)
     {
-        Span<byte> buf = stackalloc byte[8];
-        ReadExact(s, buf);
-        return BinaryPrimitives.ReadInt64BigEndian(buf);
+        byte[] buf = ReadBigEndianBytes(s, 8);
+        return BitConverter.ToInt64(buf, 0);
     }
 
     private static float ReadSingle(Stream s)
     {
-        Span<byte> buf = stackalloc byte[4];
-        ReadExact(s, buf);
-        return BinaryPrimitives.ReadSingleBigEndian(buf);
+        byte[] buf = ReadBigEndianBytes(s, 4);
+        return BitConverter.ToSingle(buf, 0);
     }
 
     private static double ReadDouble(Stream s)
     {
-        Span<byte> buf = stackalloc byte[8];
-        ReadExact(s, buf);
-        return BinaryPrimitives.ReadDoubleBigEndian(buf);
+        byte[] buf = ReadBigEndianBytes(s, 8);
+        return BitConverter.ToDouble(buf, 0);
     }
 
     private static string ReadString(Stream s)
     {
-        Span<byte> lenBuf = stackalloc byte[2];
-        ReadExact(s, lenBuf);
-        ushort len = BinaryPrimitives.ReadUInt16BigEndian(lenBuf);
+        byte[] lenBuf = ReadBigEndianBytes(s, 2);
+        ushort len = BitConverter.ToUInt16(lenBuf, 0);
         if (len == 0)
         {
             return string.Empty;
         }
 
         byte[] strBytes = new byte[len];
-        ReadExact(s, strBytes);
+        ReadExact(s, strBytes, len);
         return Encoding.UTF8.GetString(strBytes);
     }
 
-    private static void WriteInt16(Stream s, short value)
-    {
-        Span<byte> buf = stackalloc byte[2];
-        BinaryPrimitives.WriteInt16BigEndian(buf, value);
-        s.Write(buf);
-    }
-
-    private static void WriteInt32(Stream s, int value)
-    {
-        Span<byte> buf = stackalloc byte[4];
-        BinaryPrimitives.WriteInt32BigEndian(buf, value);
-        s.Write(buf);
-    }
-
-    private static void WriteInt64(Stream s, long value)
-    {
-        Span<byte> buf = stackalloc byte[8];
-        BinaryPrimitives.WriteInt64BigEndian(buf, value);
-        s.Write(buf);
-    }
-
-    private static void WriteSingle(Stream s, float value)
-    {
-        Span<byte> buf = stackalloc byte[4];
-        BinaryPrimitives.WriteSingleBigEndian(buf, value);
-        s.Write(buf);
-    }
-
-    private static void WriteDouble(Stream s, double value)
-    {
-        Span<byte> buf = stackalloc byte[8];
-        BinaryPrimitives.WriteDoubleBigEndian(buf, value);
-        s.Write(buf);
-    }
+    private static void WriteInt16(Stream s, short value) => WriteBigEndianBytes(s, BitConverter.GetBytes(value));
+    private static void WriteInt32(Stream s, int value) => WriteBigEndianBytes(s, BitConverter.GetBytes(value));
+    private static void WriteInt64(Stream s, long value) => WriteBigEndianBytes(s, BitConverter.GetBytes(value));
+    private static void WriteSingle(Stream s, float value) => WriteBigEndianBytes(s, BitConverter.GetBytes(value));
+    private static void WriteDouble(Stream s, double value) => WriteBigEndianBytes(s, BitConverter.GetBytes(value));
 
     private static void WriteString(Stream s, string value)
     {
@@ -376,18 +340,38 @@ public static class NbtDocument
             throw new InvalidDataException("NBT string exceeds maximum length.");
         }
 
-        Span<byte> lenBuf = stackalloc byte[2];
-        BinaryPrimitives.WriteUInt16BigEndian(lenBuf, (ushort)bytes.Length);
-        s.Write(lenBuf);
-        s.Write(bytes);
+        WriteBigEndianBytes(s, BitConverter.GetBytes((ushort)bytes.Length));
+        s.Write(bytes, 0, bytes.Length);
     }
 
-    private static void ReadExact(Stream s, Span<byte> buffer)
+    private static byte[] ReadBigEndianBytes(Stream s, int count)
+    {
+        byte[] buf = new byte[count];
+        ReadExact(s, buf, count);
+        if (BitConverter.IsLittleEndian)
+        {
+            Array.Reverse(buf);
+        }
+
+        return buf;
+    }
+
+    private static void WriteBigEndianBytes(Stream s, byte[] bytes)
+    {
+        if (BitConverter.IsLittleEndian)
+        {
+            Array.Reverse(bytes);
+        }
+
+        s.Write(bytes, 0, bytes.Length);
+    }
+
+    private static void ReadExact(Stream s, byte[] buffer, int count)
     {
         int offset = 0;
-        while (offset < buffer.Length)
+        while (offset < count)
         {
-            int read = s.Read(buffer[offset..]);
+            int read = s.Read(buffer, offset, count - offset);
             if (read <= 0)
             {
                 throw new EndOfStreamException("Unexpected end of NBT stream.");

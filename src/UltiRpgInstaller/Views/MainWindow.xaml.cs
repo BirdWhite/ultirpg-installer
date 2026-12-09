@@ -19,7 +19,7 @@ public partial class MainWindow : FluentWindow
         Loaded -= OnLoaded;
         if (DataContext is MainViewModel vm)
         {
-            await vm.LoadManifestAsync();
+            await vm.InitializeAsync();
         }
     }
 
