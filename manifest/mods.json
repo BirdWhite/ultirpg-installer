@@ -1,0 +1,164 @@
+{
+    "schemaVersion":  1,
+    "generatedAt":  "2026-12-09T10:38:38Z",
+    "minecraftVersion":  "1.21.1",
+    "fabricLoaderVersion":  "0.20.1",
+    "profile":  {
+                    "id":  "ultirpg",
+                    "name":  "얼티메이트 RPG",
+                    "gameDirName":  "UltiRPG",
+                    "defaultRamGb":  4
+                },
+    "server":  {
+                   "name":  "얼티메이트 RPG",
+                   "address":  "play.example.com"
+               },
+    "mods":  [
+                 {
+                     "id":  "fabric-api",
+                     "name":  "Fabric API",
+                     "description":  "Fabric 모드 실행을 위한 필수 기반 API",
+                     "category":  "required",
+                     "defaultEnabled":  true,
+                     "version":  "0.116.19+1.21.1",
+                     "filename":  "fabric-api-0.116.19+1.21.1.jar",
+                     "url":  "https://cdn.modrinth.com/data/P7dR8mSH/versions/xAFIszFy/fabric-api-0.116.19%2B1.21.1.jar",
+                     "size":  2453994,
+                     "sha256":  "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+                     "sha512":  "f63299c1af20f56938b34cfdd800dceb867906cd02c4c9ff05181c5f2bf4b4511febe4e0ff47541ed22684db560974b4de93952c11cc5ea77165a7c614f26b82"
+                 },
+                 {
+                     "id":  "simple-voice-chat",
+                     "name":  "Simple Voice Chat",
+                     "description":  "인게임 근접 음성 채팅",
+                     "category":  "required",
+                     "defaultEnabled":  true,
+                     "version":  "fabric-1.21.1-2.6.22",
+                     "filename":  "voicechat-fabric-1.21.1-2.6.22.jar",
+                     "url":  "https://cdn.modrinth.com/data/9eGKb6K1/versions/VS5X7jZd/voicechat-fabric-1.21.1-2.6.22.jar",
+                     "size":  5369475,
+                     "sha256":  "972a01592f670aa57f2dc2e3587a656b798106037468c61e4bfb49eba7d6ae36",
+                     "sha512":  "c44e69400ac7349ad6d4699263bde4d87359e03233c31a872eb02542658cfc73a185b46e4361c54cb1ac029a2991bd8eb4d4ea59b1c3e3b43f234087520b325a"
+                 },
+                 {
+                     "id":  "korean-chat-patch",
+                     "name":  "Korean Chat Patch",
+                     "description":  "마인크래프트 한글 채팅 입력 지원",
+                     "category":  "required",
+                     "defaultEnabled":  true,
+                     "version":  "mc1.21-1.9.6-fabric",
+                     "filename":  "koreanpatch-fabric-1.9.6+mc1.21.jar",
+                     "url":  "https://cdn.modrinth.com/data/qyulnpBL/versions/IMX0mIHl/koreanpatch-fabric-1.9.6%2Bmc1.21.jar",
+                     "size":  649989,
+                     "sha256":  "dd04e88e4dbf607ad297eb228f9570af96ff34c8e1f0a06137bfd35fb69f0f12",
+                     "sha512":  "08f29646150fd7cfc519a119ce833cbfdf1a3ef9cae446e94de6b72c50137b202608ca13958ed3239ea9ee6f18f1be4dab87c74e0f227f0d8391ed8d53f710ee"
+                 },
+                 {
+                     "id":  "sodium",
+                     "name":  "Sodium",
+                     "description":  "렌더링 엔진 최적화 및 프레임 대폭 향상",
+                     "category":  "optimization",
+                     "defaultEnabled":  true,
+                     "version":  "mc1.21.1-0.8.15-fabric",
+                     "filename":  "sodium-fabric-0.8.15+mc1.21.1.jar",
+                     "url":  "https://cdn.modrinth.com/data/AANobbMI/versions/P6SEPTir/sodium-fabric-0.8.15%2Bmc1.21.1.jar",
+                     "size":  1578370,
+                     "sha256":  "242208ce6717cc0e1a6b5ea0b920d5db8f44daeefa5b6983b7db2b5905a803f9",
+                     "sha512":  "76c151defafcee9aedcdfaee142bc9ca426bd2b2cccd15994e10c5a4ed8d7e0c3e2b38466cd3b4810d125908a091576f6e5e9908be016dc62fb6c23843e4f8a0"
+                 },
+                 {
+                     "id":  "immediatelyfast",
+                     "name":  "ImmediatelyFast",
+                     "description":  "HUD·엔티티·텍스트 렌더링 최적화",
+                     "category":  "optimization",
+                     "defaultEnabled":  true,
+                     "version":  "1.6.15+1.21.1-fabric",
+                     "filename":  "ImmediatelyFast-Fabric-1.6.15+1.21.1.jar",
+                     "url":  "https://cdn.modrinth.com/data/5ZwdcRci/versions/aLnBqxFW/ImmediatelyFast-Fabric-1.6.15%2B1.21.1.jar",
+                     "size":  342235,
+                     "sha256":  "9c391f0864caf9083cac98e44b1ab6235e45fbf340efda5ba75e0a21929d05d5",
+                     "sha512":  "d4ac2d574d80000cd59b0b362706a6f86778bfc717748dca854f05ee8d09ce158738488e58c6b8ee05d5e54017f05b6c66c3bcaa3fa357d38cbfd75893dda9f4"
+                 },
+                 {
+                     "id":  "entityculling",
+                     "name":  "Entity Culling",
+                     "description":  "시야 밖 엔티티·블록 엔티티 렌더링 생략",
+                     "category":  "optimization",
+                     "defaultEnabled":  true,
+                     "version":  "1.12.3",
+                     "filename":  "entityculling-fabric-1.12.3-mc1.21.1.jar",
+                     "url":  "https://cdn.modrinth.com/data/NNAgCjsB/versions/THpz6wLh/entityculling-fabric-1.12.3-mc1.21.1.jar",
+                     "size":  1536680,
+                     "sha256":  "6bb30c1998c26563ba8b95cdc191cda8490a941c823149c4300a363353ae5175",
+                     "sha512":  "f08e7df50ca264a45a125df707fa529af95f8bf31f4323a8c7c2c8a739cea93ceabcbcb6c3dc9ffe968a20141a3ca2f6d0cfadc18314cdc165480f231c40b5f0"
+                 },
+                 {
+                     "id":  "ferrite-core",
+                     "name":  "FerriteCore",
+                     "description":  "클라이언트 메모리(RAM) 사용량 절감",
+                     "category":  "optimization",
+                     "defaultEnabled":  true,
+                     "version":  "7.0.3-fabric",
+                     "filename":  "ferritecore-7.0.3-fabric.jar",
+                     "url":  "https://cdn.modrinth.com/data/uXXizFIs/versions/sOzRw3CG/ferritecore-7.0.3-fabric.jar",
+                     "size":  123450,
+                     "sha256":  "98c3ab1d5aab8f14b5d082d3f1a467727fd335f02d124555c94339761c4c18f2",
+                     "sha512":  "3ad31620fac4ff44327dc7dedbe162b2d978f3f246dc16255a6e400ce9592a0d326fe36a626f3c1bf30a11f813093cbb4dcc107af039cff724d0cdf648541fdf"
+                 },
+                 {
+                     "id":  "modmenu",
+                     "name":  "Mod Menu",
+                     "description":  "설치된 모드 목록 및 설정 화면 제공",
+                     "category":  "optimization",
+                     "defaultEnabled":  true,
+                     "version":  "11.0.5",
+                     "filename":  "modmenu-11.0.5.jar",
+                     "url":  "https://cdn.modrinth.com/data/mOgUt4GM/versions/6lgOkclV/modmenu-11.0.5.jar",
+                     "size":  975846,
+                     "sha256":  "afa55fe4e7c48560126dbe654fa9647f141bc6ffd3ce35525b65dd65d88251b5",
+                     "sha512":  "92e8e96267ff18d320903090f2ad9b32408a218919f5a0d578e232ad774c89d49a34a8271806652be7d6283f24e98432bc4af7f95855e78b843f9100d68696c7"
+                 },
+                 {
+                     "id":  "iris",
+                     "name":  "Iris Shaders",
+                     "description":  "Sodium 호환 셰이더 지원",
+                     "category":  "optional",
+                     "defaultEnabled":  false,
+                     "version":  "1.8.14-beta.1+1.21.1-fabric",
+                     "filename":  "iris-fabric-1.8.14-beta.1+mc1.21.1.jar",
+                     "url":  "https://cdn.modrinth.com/data/YL57xq9U/versions/bAo1Qhte/iris-fabric-1.8.14-beta.1%2Bmc1.21.1.jar",
+                     "size":  2791343,
+                     "sha256":  "0ceb694040b4628bf3fa02286cfe5f0db833195669ab07f8caa4001359763eff",
+                     "sha512":  "a7fbb629793c52f0be8b049f787cb598879239b1ad8e1de62e103c8b9efff140e3232b93ef1f14e505d262897d8cf9505b1126396429ad4056bff969c8674e52"
+                 },
+                 {
+                     "id":  "journeymap",
+                     "name":  "JourneyMap",
+                     "description":  "실시간 미니맵 및 월드맵",
+                     "category":  "optional",
+                     "defaultEnabled":  false,
+                     "version":  "1.21.1-6.0.11+fabric",
+                     "filename":  "journeymap-fabric-1.21.1-6.0.11.jar",
+                     "url":  "https://cdn.modrinth.com/data/lfHFW1mp/versions/HU2zWdvh/journeymap-fabric-1.21.1-6.0.11.jar",
+                     "size":  4373987,
+                     "sha256":  "3abd00e00ddbbd5e041e396a6a273c8c7b80dae56d31eaed7b1b994661027998",
+                     "sha512":  "069420f31cd57422ba3ae749ff2108240a887b9cb9f158601d6fc3fdd6b5a9d6bb945a42d49db9e12520c31d30b7b0fbf6e2c62b2e1744dbfee9384f15114e23"
+                 },
+                 {
+                     "id":  "imblocker-original",
+                     "name":  "IMBlocker",
+                     "description":  "전투·이동 중 한영 전환 방지",
+                     "category":  "optional",
+                     "defaultEnabled":  false,
+                     "version":  "5.6.3",
+                     "filename":  "IMBlocker-5.6.3-fabric+1.17-1.21.8.jar",
+                     "url":  "https://cdn.modrinth.com/data/WMDesFsZ/versions/SeLiqCcI/IMBlocker-5.6.3-fabric%2B1.17-1.21.8.jar",
+                     "size":  233621,
+                     "sha256":  "6a9049c62c55c8a29d6c35ed151175f6c5e3c3bf3867a2a9de7b51c2eb6a00b8",
+                     "sha512":  "c10cea36fc8322123ebeccb2350e2a78e760e1b43cd928cf3bfe681a8c96c22055e4de7818002fd349561b31c04c9e5590d64e9c6418c0d1c74950d4bd59c291"
+                 }
+             ],
+    "files":  [
+
+              ]
+}

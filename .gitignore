@@ -1,0 +1,22 @@
+# .NET / Visual Studio
+bin/
+obj/
+out/
+publish/
+*.user
+*.suo
+*.cache
+.vs/
+TestResults/
+*.trx
+*.coverage
+
+# Logs and temporary files
+*.log
+*.tmp
+*.downloading
+*.bak.*
+
+# Never commit mod binaries or game data
+*.jar
+!.minecraft-dummy-keep
