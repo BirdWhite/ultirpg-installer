@@ -17,7 +17,6 @@ Minecraft 1.21.1 (`얼티메이트 RPG` · Fabric) 서버 유저를 위한 Windo
 
 ```text
 ultirpg-installer/
-├── .github/workflows/release.yml   # 태그(v*) 푸시 시 net48 단일 .exe 자동 빌드/릴리즈
 ├── docs/                           # 프로젝트 기준 문서 (아키텍처, 스키마, 운영 가이드)
 ├── manifest/mods.json              # 버전 고정 모드 매니페스트 (.exe 빌드 시 내장됨)
 ├── scripts/update-manifest.ps1     # Fabric Meta + Modrinth API 조회 및 SHA-256 계산 스크립트
@@ -68,3 +67,5 @@ ultirpg-installer/
 5. **서버 목록 자동 등록 (`ServersDatService` + `NbtDocument`)**
    - 옵션 활성화 및 `server.address`가 유효한 경우 `<gameDir>\servers.dat`를 비압축 Big-Endian NBT로 읽거나 생성합니다.
    - 기존 `servers.dat`가 있으면 `servers.dat.bak.yyyyMMdd_HHmmss` 백업을 생성하고, 동일한 IP(대소문자 무시)가 없을 때만 `{ name, ip }` 엔트리를 추가합니다.
+6. **게임 기본 설정 강제 적용 (`GameOptionsService`)**
+   - `<gameDir>\options.txt`에 매니페스트의 `gameOptions`(`lang:ko_kr`, `guiScale:4`)를 UTF-8(BOM 없음)으로 강제 적용하고, 기존 유저의 다른 옵션 줄은 그대로 보존합니다.

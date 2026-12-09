@@ -15,7 +15,7 @@ Minecraft 1.21.1 (**Fabric**) 기반 **얼티메이트 RPG** 서버 유저를 �
 1. `.minecraft` 경로를 확인합니다. (기본값 `%APPDATA%\.minecraft` 자동 탐색)
 2. **할당 메모리(RAM)**를 선택합니다. (기본 `8 GB (권장)`, 시스템 총 메모리 미만 옵션만 표시)
 3. 필요 시 **선택 모드**를 체크합니다. (필수 모드 및 권장 최적화 모드는 기본 포함됩니다.)
-4. **설치 시작** 버튼을 누르면 Fabric 1.21.1, 독립 폴더(`.minecraft\UltiRPG`), 전용 런처 프로필, 모드 파일, 서버 목록(`servers.dat`)이 한 번에 구성됩니다.
+4. **설치 시작** 버튼을 누르면 Fabric 1.21.1, 독립 폴더(`.minecraft\UltiRPG`), 전용 런처 프로필, 모드 파일, 서버 목록(`servers.dat`), 기본 게임 설정(`한국어` · `GUI 크기 4`)이 한 번에 구성됩니다.
 5. 완료 후 공식 마인크래프트 런처를 실행해 **`얼티메이트 RPG`** 프로필을 선택하고 플레이하세요!
 
 > 기존 `.minecraft\mods` 폴더를 건드리지 않고 `.minecraft\UltiRPG` 독립 폴더를 사용하므로 기존 바닐라/다른 서버 모드와 충돌하지 않습니다.
@@ -52,17 +52,17 @@ Minecraft 1.21.1 (**Fabric**) 기반 **얼티메이트 RPG** 서버 유저를 �
 ```
 
 ### 2. 모드/설정 변경 후 재빌드
-`manifest/mods.json`은 빌드 시 `.exe`에 내장되므로, 모드를 바꾸거나 서버 주소를 수정한 뒤에는 로컬에서 다시 빌드하거나 새 태그(`v1.0.1` 등)를 푸시해 릴리즈를 생성하세요.
+`manifest/mods.json`은 빌드 시 `.exe`에 내장되므로, 모드를 바꾸거나 서버 주소를 수정한 뒤에는 로컬에서 다시 빌드해 새 `UltiRpgInstaller.exe`를 배포하세요.
 - 상세 스키마와 셰이더팩/설정 파일(`files[]`) 확장은 [`docs/MANIFEST_SCHEMA.md`](docs/MANIFEST_SCHEMA.md)를 참고하세요.
 
-### 3. 설치기 `.exe` 새 릴리즈 배포
+### 3. 로컬 단일 `.exe` 빌드 및 테스트
 ```powershell
-git tag v1.0.0
-git push origin v1.0.0
+dotnet build src/UltiRpgInstaller.sln -c Release -p:DebugType=none -p:DebugSymbols=false
+dotnet test src/UltiRpgInstaller.sln -c Release --no-build
 ```
-태그(`v*`)를 푸시하면 [`.github/workflows/release.yml`](.github/workflows/release.yml)가 자동으로 `.NET Framework 4.8` 단일 `.exe` 빌드, 테스트, `SHA256SUMS.txt` 생성 및 GitHub Releases 업로드를 수행합니다.
+빌드 결과물 `src/UltiRpgInstaller/bin/Release/net48/UltiRpgInstaller.exe` 파일 하나만 유저에게 배포하거나 GitHub Releases에 업로드하면 됩니다.
 
-### 4. 로컬 매니페스트로 테스트 실행
+### 4. 외부 매니페스트로 테스트 실행
 ```powershell
 .\UltiRpgInstaller.exe --manifest .\manifest\mods.json
 ```

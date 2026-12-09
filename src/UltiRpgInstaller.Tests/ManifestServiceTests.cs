@@ -19,6 +19,8 @@ public sealed class ManifestServiceTests
         Assert.False(string.IsNullOrWhiteSpace(manifest.FabricLoaderVersion));
         Assert.Equal("UltiRPG", manifest.Profile.GameDirName);
         Assert.Equal(8, manifest.Profile.DefaultRamGb);
+        Assert.Equal("ko_kr", manifest.GameOptions["lang"]);
+        Assert.Equal("4", manifest.GameOptions["guiScale"]);
         Assert.Equal(10, manifest.Mods.Count);
 
         foreach (var mod in manifest.Mods)

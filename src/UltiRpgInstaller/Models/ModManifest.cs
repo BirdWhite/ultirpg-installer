@@ -22,6 +22,13 @@ public sealed class ModManifest
     [JsonPropertyName("server")]
     public ServerConfig Server { get; set; } = new();
 
+    [JsonPropertyName("gameOptions")]
+    public Dictionary<string, string> GameOptions { get; set; } = new()
+    {
+        ["lang"] = "ko_kr",
+        ["guiScale"] = "4"
+    };
+
     [JsonPropertyName("mods")]
     public List<ModEntry> Mods { get; set; } = [];
 

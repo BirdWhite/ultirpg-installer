@@ -1,4 +1,4 @@
-param(
+﻿param(
     [string]$MinecraftVersion = "1.21.1",
     [string]$OutputPath = "",
     [string]$ServerName = "얼티메이트 RPG",
@@ -132,6 +132,10 @@ $manifest = [ordered]@{
     server              = [ordered]@{
         name    = $ServerName
         address = $ServerAddress
+    }
+    gameOptions         = [ordered]@{
+        lang     = "ko_kr"
+        guiScale = "4"
     }
     mods                = $modsResult
     files               = @()

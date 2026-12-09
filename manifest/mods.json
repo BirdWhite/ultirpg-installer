@@ -13,6 +13,10 @@
                    "name":  "얼티메이트 RPG",
                    "address":  "play.example.com"
                },
+    "gameOptions":  {
+                        "lang":  "ko_kr",
+                        "guiScale":  "4"
+                    },
     "mods":  [
                  {
                      "id":  "fabric-api",

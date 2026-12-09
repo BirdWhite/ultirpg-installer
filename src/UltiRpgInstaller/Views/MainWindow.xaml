@@ -199,7 +199,12 @@
                                 Text="{Binding ServerAddressLabel}"
                                 FontSize="11"
                                 Foreground="#8A96AE"
-                                Margin="24,2,0,0"
+                                Margin="24,2,0,8"
+                                TextWrapping="Wrap" />
+                            <TextBlock
+                                Text="※ 설치 시 한국어(ko_kr) · GUI 크기 '4'가 자동 적용됩니다."
+                                FontSize="11"
+                                Foreground="#7EE2B8"
                                 TextWrapping="Wrap" />
                         </StackPanel>
                     </ui:Card>

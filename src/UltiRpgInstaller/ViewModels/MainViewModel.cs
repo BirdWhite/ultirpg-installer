@@ -18,6 +18,7 @@ public sealed partial class MainViewModel : ObservableObject
     private readonly LauncherProfileService _profileService;
     private readonly ModInstallerService _modService;
     private readonly ServersDatService _serversDatService;
+    private readonly GameOptionsService _gameOptionsService;
     private readonly string? _explicitManifestSource;
     private readonly double _totalRamGiB;
 
@@ -38,6 +39,7 @@ public sealed partial class MainViewModel : ObservableObject
         _profileService = new LauncherProfileService();
         _modService = new ModInstallerService(_httpClient);
         _serversDatService = new ServersDatService();
+        _gameOptionsService = new GameOptionsService();
 
         _totalRamGiB = SystemMemoryService.GetTotalPhysicalMemoryGiB();
         RamOptions = SystemMemoryService.BuildRamOptions(_totalRamGiB);
@@ -312,6 +314,13 @@ public sealed partial class MainViewModel : ObservableObject
                     logProgress,
                     ct);
             }
+
+            ProgressStatusText = "게임 기본 설정(options.txt) 적용 중...";
+            await _gameOptionsService.ApplyOptionsAsync(
+                gameDir,
+                _manifest.GameOptions,
+                logProgress,
+                ct);
 
             OverallProgress = 100;
             ItemProgress = 100;
