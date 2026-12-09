@@ -73,7 +73,6 @@ public sealed class GameOptionsService
 
         FileCompat.MoveOverwrite(tempPath, optionsPath);
 
-        string summary = string.Join(", ", enforcedOptions.Select(kvp => $"{kvp.Key}={kvp.Value}"));
-        log?.Report($"게임 기본 설정 강제 적용 완료 (options.txt): {summary}");
+        log?.Report("기본 게임 설정 적용 완료 (한국어 · GUI 크기 4)");
     }
 }

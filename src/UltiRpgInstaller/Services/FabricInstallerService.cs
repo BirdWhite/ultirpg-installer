@@ -31,7 +31,7 @@ public sealed class FabricInstallerService
         string profileUrl =
             $"{AppConstants.FabricMetaBaseUrl}/versions/loader/{Uri.EscapeDataString(minecraftVersion)}/{Uri.EscapeDataString(fabricLoaderVersion)}/profile/json";
 
-        log?.Report($"Fabric {minecraftVersion} (Loader {fabricLoaderVersion}) 메타데이터 조회 중...");
+        log?.Report($"Fabric {minecraftVersion} 준비 중...");
 
         using var request = new HttpRequestMessage(HttpMethod.Get, profileUrl);
         request.Headers.TryAddWithoutValidation("User-Agent", AppConstants.UserAgent);
@@ -59,7 +59,7 @@ public sealed class FabricInstallerService
         string dummyJarPath = Path.Combine(versionDir, $"{versionId}.jar");
         EnsureDummyJarExists(dummyJarPath);
 
-        log?.Report($"Fabric 버전 설치 완료: {versionId}");
+        log?.Report($"Fabric 준비 완료 ({versionId})");
         return versionId;
     }
 

@@ -1,6 +1,6 @@
 # `manifest/mods.json` 스키마 명세
 
-설치기가 원격 또는 로컬에서 읽어들이는 매니페스트 파일(`manifest/mods.json`)의 표준 JSON 스키마입니다.
+설치기 `.exe`에 내장되어(또는 로컬 오버라이드로) 읽어들이는 매니페스트 파일(`manifest/mods.json`)의 표준 JSON 스키마입니다.
 
 ---
 
@@ -11,9 +11,8 @@
 | `schemaVersion` | `number` | 예 | 스키마 버전 (현재 `1`) |
 | `generatedAt` | `string` (ISO-8601) | 아니오 | 매니페스트 생성/갱신 시각 (UTC) |
 | `minecraftVersion` | `string` | 예 | 대상 마인크래프트 버전 (예: `"1.21.1"`) |
-| `fabricLoaderVersion` | `string` | 예 | 고정(pinned) Fabric Loader 버전 (예: `"0.16.10"`) |
+| `fabricLoaderVersion` | `string` | 예 | 고정(pinned) Fabric Loader 버전 (예: `"0.20.1"`) |
 | `profile` | `object` | 예 | 런처 프로필 및 독립 `gameDir` 설정 |
-| `server` | `object` | 예 | `servers.dat` 자동 등록용 서버 정보 |
 | `gameOptions` | `object` | 아니오 | `<gameDir>\options.txt`에 강제 적용할 키-값 맵 (`lang: "ko_kr"`, `guiScale: "4"`) |
 | `mods` | `array` | 예 | Modrinth 기반 설치 대상 모드 목록 |
 | `files` | `array` | 아니오 | 셰이더팩/리소스팩/설정 파일 등 확장 파일 목록 (기본 `[]`) |
@@ -31,12 +30,10 @@
 
 ---
 
-## 3. `server` 및 `gameOptions` 객체
+## 3. `gameOptions` 객체
 
 | 필드 | 타입 | 설명 |
 | --- | --- | --- |
-| `server.name` | `string` | 멀티플레이 목록에 표시될 서버 이름 (`"얼티메이트 RPG"`) |
-| `server.address` | `string` | 서버 주소 (`"play.example.com"` — 운영 시 실제 주소로 교체) |
 | `gameOptions` | `Record<string, string>` | 설치 시 `options.txt`에 강제 반영할 바닐라 설정 (예: `"lang": "ko_kr"`, `"guiScale": "4"`) |
 
 ---

@@ -1,8 +1,6 @@
-﻿param(
+param(
     [string]$MinecraftVersion = "1.21.1",
-    [string]$OutputPath = "",
-    [string]$ServerName = "얼티메이트 RPG",
-    [string]$ServerAddress = "play.example.com"
+    [string]$OutputPath = ""
 )
 
 $ErrorActionPreference = "Stop"
@@ -31,17 +29,17 @@ $fabricLoaderVersion = [string]$stableFabric.loader.version
 Write-Host "  Pinned Fabric Loader: $fabricLoaderVersion"
 
 $modDefinitions = @(
-    @{ id = "fabric-api"; name = "Fabric API"; description = "Fabric 모드 실행을 위한 필수 기반 API"; category = "required"; defaultEnabled = $true },
+    @{ id = "fabric-api"; name = "Fabric API"; description = "모드 실행 필수 라이브러리"; category = "required"; defaultEnabled = $true },
     @{ id = "simple-voice-chat"; name = "Simple Voice Chat"; description = "인게임 근접 음성 채팅"; category = "required"; defaultEnabled = $true },
-    @{ id = "korean-chat-patch"; name = "Korean Chat Patch"; description = "마인크래프트 한글 채팅 입력 지원"; category = "required"; defaultEnabled = $true },
+    @{ id = "korean-chat-patch"; name = "Korean Chat Patch"; description = "한글 채팅 입력 지원"; category = "required"; defaultEnabled = $true },
 
-    @{ id = "sodium"; name = "Sodium"; description = "렌더링 엔진 최적화 및 프레임 대폭 향상"; category = "optimization"; defaultEnabled = $true },
-    @{ id = "immediatelyfast"; name = "ImmediatelyFast"; description = "HUD·엔티티·텍스트 렌더링 최적화"; category = "optimization"; defaultEnabled = $true },
-    @{ id = "entityculling"; name = "Entity Culling"; description = "시야 밖 엔티티·블록 엔티티 렌더링 생략"; category = "optimization"; defaultEnabled = $true },
-    @{ id = "ferrite-core"; name = "FerriteCore"; description = "클라이언트 메모리(RAM) 사용량 절감"; category = "optimization"; defaultEnabled = $true },
-    @{ id = "modmenu"; name = "Mod Menu"; description = "설치된 모드 목록 및 설정 화면 제공"; category = "optimization"; defaultEnabled = $true },
+    @{ id = "sodium"; name = "Sodium"; description = "프레임 향상 및 그래픽 최적화"; category = "optimization"; defaultEnabled = $true },
+    @{ id = "immediatelyfast"; name = "ImmediatelyFast"; description = "화면·엔티티 렌더링 최적화"; category = "optimization"; defaultEnabled = $true },
+    @{ id = "entityculling"; name = "Entity Culling"; description = "시야 밖 오브젝트 렌더링 생략"; category = "optimization"; defaultEnabled = $true },
+    @{ id = "ferrite-core"; name = "FerriteCore"; description = "메모리 사용량 절감"; category = "optimization"; defaultEnabled = $true },
+    @{ id = "modmenu"; name = "Mod Menu"; description = "인게임 모드 목록 및 설정 메뉴"; category = "optimization"; defaultEnabled = $true },
 
-    @{ id = "iris"; name = "Iris Shaders"; description = "Sodium 호환 셰이더 지원"; category = "optional"; defaultEnabled = $true },
+    @{ id = "iris"; name = "Iris Shaders"; description = "셰이더 사용 지원"; category = "optional"; defaultEnabled = $true },
     @{ id = "journeymap"; name = "JourneyMap"; description = "실시간 미니맵 및 월드맵"; category = "optional"; defaultEnabled = $true }
 )
 
@@ -128,10 +126,6 @@ $manifest = [ordered]@{
         name         = "얼티메이트 RPG"
         gameDirName  = "UltiRPG"
         defaultRamGb = 8
-    }
-    server              = [ordered]@{
-        name    = $ServerName
-        address = $ServerAddress
     }
     gameOptions         = [ordered]@{
         lang     = "ko_kr"

@@ -19,9 +19,6 @@ public sealed class ModManifest
     [JsonPropertyName("profile")]
     public ProfileConfig Profile { get; set; } = new();
 
-    [JsonPropertyName("server")]
-    public ServerConfig Server { get; set; } = new();
-
     [JsonPropertyName("gameOptions")]
     public Dictionary<string, string> GameOptions { get; set; } = new()
     {
@@ -49,13 +46,4 @@ public sealed class ProfileConfig
 
     [JsonPropertyName("defaultRamGb")]
     public int DefaultRamGb { get; set; } = 8;
-}
-
-public sealed class ServerConfig
-{
-    [JsonPropertyName("name")]
-    public string Name { get; set; } = "얼티메이트 RPG";
-
-    [JsonPropertyName("address")]
-    public string Address { get; set; } = string.Empty;
 }

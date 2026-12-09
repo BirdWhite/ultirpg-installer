@@ -36,44 +36,6 @@ namespace UltiRpgInstaller.Services
             await writer.FlushAsync().ConfigureAwait(false);
         }
 
-        public static async Task<byte[]> ReadAllBytesAsync(string path, CancellationToken ct = default)
-        {
-            using var fs = new FileStream(
-                path,
-                FileMode.Open,
-                FileAccess.Read,
-                FileShare.Read,
-                bufferSize: 4096,
-                useAsync: true);
-            byte[] buffer = new byte[fs.Length];
-            int offset = 0;
-            while (offset < buffer.Length)
-            {
-                int read = await fs.ReadAsync(buffer, offset, buffer.Length - offset, ct).ConfigureAwait(false);
-                if (read == 0)
-                {
-                    break;
-                }
-
-                offset += read;
-            }
-
-            return buffer;
-        }
-
-        public static async Task WriteAllBytesAsync(string path, byte[] bytes, CancellationToken ct = default)
-        {
-            using var fs = new FileStream(
-                path,
-                FileMode.Create,
-                FileAccess.Write,
-                FileShare.None,
-                bufferSize: 4096,
-                useAsync: true);
-            await fs.WriteAsync(bytes, 0, bytes.Length, ct).ConfigureAwait(false);
-            await fs.FlushAsync(ct).ConfigureAwait(false);
-        }
-
         public static void MoveOverwrite(string sourcePath, string destinationPath)
         {
             if (File.Exists(destinationPath))

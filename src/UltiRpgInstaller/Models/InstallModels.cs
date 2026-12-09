@@ -2,16 +2,6 @@ using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace UltiRpgInstaller.Models;
 
-public sealed class InstallOptions
-{
-    public string MinecraftDirectory { get; init; } = string.Empty;
-    public int RamGb { get; init; } = 8;
-    public bool AddServerEntry { get; init; } = true;
-    public IReadOnlyList<ModEntry> SelectedMods { get; init; } = [];
-    public IReadOnlyList<ModEntry> DeselectedMods { get; init; } = [];
-    public IReadOnlyList<ExtraFileEntry> SelectedExtraFiles { get; init; } = [];
-}
-
 public sealed record InstallProgress
 {
     public int CompletedItems { get; init; }
@@ -36,13 +26,11 @@ public sealed partial class ModItemViewModel : ObservableObject
     public string Name => Mod.Name;
     public string Description => Mod.Description;
     public string Version => Mod.Version;
-    public string Category => Mod.Category;
     public bool IsRequired => Mod.IsRequired;
-    public bool CanToggle => !Mod.IsRequired;
 
     [ObservableProperty]
     private bool isSelected;
 
     [ObservableProperty]
-    private string statusBadge = "대기";
+    private string statusBadge = string.Empty;
 }

@@ -9,10 +9,6 @@
                     "gameDirName":  "UltiRPG",
                     "defaultRamGb":  8
                 },
-    "server":  {
-                   "name":  "얼티메이트 RPG",
-                   "address":  "play.example.com"
-               },
     "gameOptions":  {
                         "lang":  "ko_kr",
                         "guiScale":  "4"
@@ -21,7 +17,7 @@
                  {
                      "id":  "fabric-api",
                      "name":  "Fabric API",
-                     "description":  "Fabric 모드 실행을 위한 필수 기반 API",
+                     "description":  "모드 실행 필수 라이브러리",
                      "category":  "required",
                      "defaultEnabled":  true,
                      "version":  "0.116.19+1.21.1",
@@ -47,7 +43,7 @@
                  {
                      "id":  "korean-chat-patch",
                      "name":  "Korean Chat Patch",
-                     "description":  "마인크래프트 한글 채팅 입력 지원",
+                     "description":  "한글 채팅 입력 지원",
                      "category":  "required",
                      "defaultEnabled":  true,
                      "version":  "mc1.21-1.9.6-fabric",
@@ -60,7 +56,7 @@
                  {
                      "id":  "sodium",
                      "name":  "Sodium",
-                     "description":  "렌더링 엔진 최적화 및 프레임 대폭 향상",
+                     "description":  "프레임 향상 및 그래픽 최적화",
                      "category":  "optimization",
                      "defaultEnabled":  true,
                      "version":  "mc1.21.1-0.8.15-fabric",
@@ -73,7 +69,7 @@
                  {
                      "id":  "immediatelyfast",
                      "name":  "ImmediatelyFast",
-                     "description":  "HUD·엔티티·텍스트 렌더링 최적화",
+                     "description":  "화면·엔티티 렌더링 최적화",
                      "category":  "optimization",
                      "defaultEnabled":  true,
                      "version":  "1.6.15+1.21.1-fabric",
@@ -86,7 +82,7 @@
                  {
                      "id":  "entityculling",
                      "name":  "Entity Culling",
-                     "description":  "시야 밖 엔티티·블록 엔티티 렌더링 생략",
+                     "description":  "시야 밖 오브젝트 렌더링 생략",
                      "category":  "optimization",
                      "defaultEnabled":  true,
                      "version":  "1.12.3",
@@ -99,7 +95,7 @@
                  {
                      "id":  "ferrite-core",
                      "name":  "FerriteCore",
-                     "description":  "클라이언트 메모리(RAM) 사용량 절감",
+                     "description":  "메모리 사용량 절감",
                      "category":  "optimization",
                      "defaultEnabled":  true,
                      "version":  "7.0.3-fabric",
@@ -112,7 +108,7 @@
                  {
                      "id":  "modmenu",
                      "name":  "Mod Menu",
-                     "description":  "설치된 모드 목록 및 설정 화면 제공",
+                     "description":  "인게임 모드 목록 및 설정 메뉴",
                      "category":  "optimization",
                      "defaultEnabled":  true,
                      "version":  "11.0.5",
@@ -125,7 +121,7 @@
                  {
                      "id":  "iris",
                      "name":  "Iris Shaders",
-                     "description":  "Sodium 호환 셰이더 지원",
+                     "description":  "셰이더 사용 지원",
                      "category":  "optional",
                      "defaultEnabled":  true,
                      "version":  "1.8.14-beta.1+1.21.1-fabric",

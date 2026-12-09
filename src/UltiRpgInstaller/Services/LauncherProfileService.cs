@@ -34,7 +34,7 @@ public sealed class LauncherProfileService
             string backupName = $"launcher_profiles.json.bak.{DateTime.Now:yyyyMMdd_HHmmss}";
             string backupPath = Path.Combine(minecraftDirectory, backupName);
             File.Copy(profilesPath, backupPath, overwrite: true);
-            log?.Report($"기존 launcher_profiles.json 백업 완료: {backupName}");
+            log?.Report("기존 런처 설정 백업 완료");
 
             string existingJson = await FileCompat.ReadAllTextAsync(profilesPath, ct).ConfigureAwait(false);
             root = JsonNode.Parse(existingJson) as JsonObject
@@ -85,7 +85,7 @@ public sealed class LauncherProfileService
             ct).ConfigureAwait(false);
 
         FileCompat.MoveOverwrite(tempPath, profilesPath);
-        log?.Report($"런처 프로필 저장 완료: '{profileConfig.Name}' (gameDir: {gameDir}, RAM: {ramGb}G)");
+        log?.Report($"'{profileConfig.Name}' 프로필 설정 완료 ({ramGb} GB)");
 
         return gameDir;
     }

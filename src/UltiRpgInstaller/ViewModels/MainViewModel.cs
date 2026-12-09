@@ -17,7 +17,6 @@ public sealed partial class MainViewModel : ObservableObject
     private readonly FabricInstallerService _fabricService;
     private readonly LauncherProfileService _profileService;
     private readonly ModInstallerService _modService;
-    private readonly ServersDatService _serversDatService;
     private readonly GameOptionsService _gameOptionsService;
     private readonly string? _explicitManifestSource;
     private readonly double _totalRamGiB;
@@ -38,12 +37,11 @@ public sealed partial class MainViewModel : ObservableObject
         _fabricService = new FabricInstallerService(_httpClient);
         _profileService = new LauncherProfileService();
         _modService = new ModInstallerService(_httpClient);
-        _serversDatService = new ServersDatService();
         _gameOptionsService = new GameOptionsService();
 
         _totalRamGiB = SystemMemoryService.GetTotalPhysicalMemoryGiB();
         RamOptions = SystemMemoryService.BuildRamOptions(_totalRamGiB);
-        SystemMemorySummary = $"시스템 메모리: {Math.Round(_totalRamGiB):F0} GB";
+        SystemMemorySummary = $"내 메모리 {Math.Round(_totalRamGiB):F0} GB";
         selectedRamOption = SystemMemoryService.SelectDefaultRamOption(
             RamOptions,
             _totalRamGiB,
@@ -62,10 +60,7 @@ public sealed partial class MainViewModel : ObservableObject
     public string SystemMemorySummary { get; }
 
     [ObservableProperty]
-    private string serverTitle = "얼티메이트 RPG";
-
-    [ObservableProperty]
-    private string versionSummary = "Minecraft 1.21.1 · Fabric 준비 중...";
+    private string minecraftVersionBadge = "1.21.1";
 
     [ObservableProperty]
     private string? manifestErrorMessage;
@@ -77,6 +72,9 @@ public sealed partial class MainViewModel : ObservableObject
     private string pathStatusMessage = string.Empty;
 
     [ObservableProperty]
+    private string? pathErrorMessage;
+
+    [ObservableProperty]
     private bool isPathValid = true;
 
     [ObservableProperty]
@@ -86,12 +84,6 @@ public sealed partial class MainViewModel : ObservableObject
     private RamOption selectedRamOption;
 
     public int SelectedRamGb => SelectedRamOption.Gigabytes;
-
-    [ObservableProperty]
-    private bool addServerEntry = true;
-
-    [ObservableProperty]
-    private string serverAddressLabel = string.Empty;
 
     [ObservableProperty]
     private bool isManifestLoading = true;
@@ -106,10 +98,7 @@ public sealed partial class MainViewModel : ObservableObject
     private double overallProgress;
 
     [ObservableProperty]
-    private double itemProgress;
-
-    [ObservableProperty]
-    private string progressStatusText = "설치 준비 완료";
+    private string progressStatusText = "준비 완료";
 
     [ObservableProperty]
     private string logText = string.Empty;
@@ -135,10 +124,7 @@ public sealed partial class MainViewModel : ObservableObject
             ModManifest manifest = await _manifestService.LoadManifestAsync(_explicitManifestSource);
             _manifest = manifest;
 
-            ServerTitle = string.IsNullOrWhiteSpace(_manifest.Profile.Name)
-                ? "얼티메이트 RPG"
-                : _manifest.Profile.Name;
-            VersionSummary = $"Minecraft {_manifest.MinecraftVersion} · Fabric {_manifest.FabricLoaderVersion}";
+            MinecraftVersionBadge = _manifest.MinecraftVersion;
 
             SelectedRamOption = SystemMemoryService.SelectDefaultRamOption(
                 RamOptions,
@@ -147,12 +133,8 @@ public sealed partial class MainViewModel : ObservableObject
 
             if (_totalRamGiB <= 9.0)
             {
-                AppendLog($"시스템 메모리({Math.Round(_totalRamGiB):F0} GB) 안정성을 위해 할당 RAM이 {SelectedRamGb} GB로 자동 설정되었습니다.");
+                AppendLog($"내 메모리({Math.Round(_totalRamGiB):F0} GB)에 맞춰 할당 메모리를 {SelectedRamGb} GB로 자동 설정했습니다.");
             }
-
-            ServerAddressLabel = string.IsNullOrWhiteSpace(_manifest.Server.Address)
-                ? "(서버 주소 미설정)"
-                : $"{_manifest.Server.Name} ({_manifest.Server.Address})";
 
             RequiredMods.Clear();
             OptimizationMods.Clear();
@@ -175,8 +157,8 @@ public sealed partial class MainViewModel : ObservableObject
                 }
             }
 
-            AppendLog($"설치 구성 준비 완료 ({_manifest.Mods.Count}개 모드)");
-            ProgressStatusText = "설치 준비 완료";
+            AppendLog($"준비 완료 (모드 {_manifest.Mods.Count}개)");
+            ProgressStatusText = "준비 완료";
         }
         catch (Exception ex)
         {
@@ -245,14 +227,12 @@ public sealed partial class MainViewModel : ObservableObject
         IsInstalling = true;
         IsInstallCompleted = false;
         OverallProgress = 0;
-        ItemProgress = 0;
         _installCts = new CancellationTokenSource();
 
         var logProgress = new Progress<string>(AppendLog);
         var syncProgress = new Progress<InstallProgress>(p =>
         {
             OverallProgress = p.OverallPercent;
-            ItemProgress = p.ItemPercent;
             ProgressStatusText = p.StatusText;
         });
 
@@ -260,7 +240,7 @@ public sealed partial class MainViewModel : ObservableObject
         {
             CancellationToken ct = _installCts.Token;
 
-            ProgressStatusText = "Fabric 로더 설치 중...";
+            ProgressStatusText = "Fabric 준비 중...";
             string fabricVersionId = await _fabricService.EnsureFabricInstalledAsync(
                 MinecraftDirectory,
                 _manifest.MinecraftVersion,
@@ -268,7 +248,7 @@ public sealed partial class MainViewModel : ObservableObject
                 logProgress,
                 ct);
 
-            ProgressStatusText = "전용 프로필 생성/갱신 중...";
+            ProgressStatusText = "프로필 설정 중...";
             string gameDir = await _profileService.UpsertProfileAsync(
                 MinecraftDirectory,
                 _manifest.Profile,
@@ -304,18 +284,7 @@ public sealed partial class MainViewModel : ObservableObject
                 (modId, badge) => UpdateModBadge(allModItems, modId, badge),
                 ct);
 
-            if (AddServerEntry)
-            {
-                ProgressStatusText = "서버 목록(servers.dat) 확인 중...";
-                await _serversDatService.EnsureServerEntryAsync(
-                    gameDir,
-                    _manifest.Server.Name,
-                    _manifest.Server.Address,
-                    logProgress,
-                    ct);
-            }
-
-            ProgressStatusText = "게임 기본 설정(options.txt) 적용 중...";
+            ProgressStatusText = "게임 설정 적용 중...";
             await _gameOptionsService.ApplyOptionsAsync(
                 gameDir,
                 _manifest.GameOptions,
@@ -323,10 +292,9 @@ public sealed partial class MainViewModel : ObservableObject
                 ct);
 
             OverallProgress = 100;
-            ItemProgress = 100;
             IsInstallCompleted = true;
-            ProgressStatusText = $"설치 완료! 공식 런처에서 '{_manifest.Profile.Name}' 프로필을 선택해 실행하세요.";
-            AppendLog("=== 모든 설치 작업이 성공적으로 완료되었습니다! ===");
+            ProgressStatusText = $"설치 완료! 런처에서 '{_manifest.Profile.Name}' 프로필을 실행하세요.";
+            AppendLog("설치가 완료되었습니다.");
         }
         catch (OperationCanceledException)
         {
@@ -378,6 +346,7 @@ public sealed partial class MainViewModel : ObservableObject
         DirectoryValidationResult validation = _pathService.ValidateMinecraftDirectory(MinecraftDirectory);
         IsPathValid = validation.IsValid;
         PathStatusMessage = validation.Message;
+        PathErrorMessage = validation.IsValid ? null : validation.Message;
     }
 
     private void UpdateModBadge(IEnumerable<ModItemViewModel> items, string modId, string badge)

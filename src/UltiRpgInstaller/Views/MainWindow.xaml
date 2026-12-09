@@ -3,12 +3,13 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
-    Title="얼티메이트 RPG 클라이언트 설치기"
-    Width="920"
-    Height="740"
-    MinWidth="780"
-    MinHeight="640"
-    Background="#12141A"
+    Title="얼티메이트 마인크래프트 RPG 서버 간편 설치기"
+    Icon="pack://application:,,,/Assets/app.ico"
+    Width="800"
+    Height="580"
+    MinWidth="720"
+    MinHeight="520"
+    Background="#141518"
     ExtendsContentIntoTitleBar="True"
     WindowBackdropType="Mica"
     WindowCornerPreference="Round"
@@ -21,12 +22,13 @@
         </Grid.RowDefinitions>
 
         <ui:TitleBar
-            Title="얼티메이트 RPG · 클라이언트 설치기"
+            Title=""
             Grid.Row="0"
+            Height="32"
             ShowMaximize="True"
             ShowMinimize="True" />
 
-        <Grid Grid.Row="1" Margin="20,8,20,18">
+        <Grid Grid.Row="1" Margin="20,0,20,18">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
@@ -34,64 +36,48 @@
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
-            <!-- Header Banner -->
-            <Border
+            <!-- Clean Top Header -->
+            <StackPanel
                 Grid.Row="0"
-                Margin="0,0,0,12"
-                Padding="18,14"
-                CornerRadius="10"
-                BorderThickness="1"
-                BorderBrush="#2C3347">
-                <Border.Background>
-                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                        <GradientStop Color="#1B2132" Offset="0" />
-                        <GradientStop Color="#141822" Offset="1" />
-                    </LinearGradientBrush>
-                </Border.Background>
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
+                Orientation="Horizontal"
+                Margin="2,0,0,14"
+                VerticalAlignment="Center">
+                <Image
+                    Width="26"
+                    Height="26"
+                    Margin="0,1,10,0"
+                    VerticalAlignment="Center"
+                    Source="pack://application:,,,/Assets/logo.png"
+                    RenderOptions.BitmapScalingMode="HighQuality" />
 
-                    <Border
-                        Grid.Column="0"
-                        Width="48"
-                        Height="48"
-                        Margin="0,0,14,0"
-                        CornerRadius="10"
-                        Background="#283556"
-                        BorderBrush="#4C6FFF"
-                        BorderThickness="1">
-                        <ui:SymbolIcon
-                            Symbol="Games24"
-                            FontSize="26"
-                            Foreground="#93B4FF"
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Center" />
-                    </Border>
+                <TextBlock
+                    Text="얼티메이트 마인크래프트 RPG 서버 간편 설치기"
+                    FontSize="17"
+                    FontWeight="SemiBold"
+                    Foreground="#F2F4F8"
+                    VerticalAlignment="Center" />
 
-                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                        <TextBlock
-                            Text="{Binding ServerTitle}"
-                            FontSize="20"
-                            FontWeight="Bold"
-                            Foreground="#F4F6FA" />
-                        <TextBlock
-                            Text="{Binding VersionSummary}"
-                            Margin="0,2,0,0"
-                            FontSize="13"
-                            Foreground="#9AA5BC" />
-                    </StackPanel>
-                </Grid>
-            </Border>
+                <Border
+                    Margin="10,1,0,0"
+                    Padding="7,2"
+                    CornerRadius="5"
+                    Background="#1B2536"
+                    BorderBrush="#2C3E5C"
+                    BorderThickness="1"
+                    VerticalAlignment="Center">
+                    <TextBlock
+                        Text="{Binding MinecraftVersionBadge}"
+                        FontSize="11"
+                        FontWeight="SemiBold"
+                        Foreground="#8BB4F8" />
+                </Border>
+            </StackPanel>
 
-            <!-- Warnings -->
-            <StackPanel Grid.Row="1" Margin="0,0,0,8">
+            <!-- Warnings (only shown when relevant) -->
+            <StackPanel Grid.Row="1" Margin="0,0,0,6">
                 <ui:InfoBar
-                    Title="마인크래프트 런처가 실행 중입니다"
-                    Message="프로필 파일 충돌 방지를 위해 설치 전 공식 마인크래프트 런처를 완전히 종료해 주세요."
+                    Title="마인크래프트 런처가 켜져 있습니다"
+                    Message="설치 전 공식 마인크래프트 런처를 먼저 종료해 주세요."
                     Severity="Warning"
                     IsClosable="False"
                     IsOpen="{Binding IsLauncherRunning}"
@@ -113,15 +99,15 @@
                     Margin="0,0,0,4" />
             </StackPanel>
 
-            <!-- Main Content: Config (Left) + Mods (Right) -->
+            <!-- Main Content: Settings & Log (Left) + Mods (Right) -->
             <Grid Grid.Row="2">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="320" />
+                    <ColumnDefinition Width="290" />
                     <ColumnDefinition Width="14" />
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
 
-                <!-- Left: Settings & Log -->
+                <!-- Left Column -->
                 <Grid Grid.Column="0">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
@@ -129,20 +115,32 @@
                         <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
 
-                    <ui:Card Grid.Row="0" Padding="14">
+                    <!-- Settings Card -->
+                    <Border
+                        Grid.Row="0"
+                        Padding="14"
+                        CornerRadius="8"
+                        Background="#1B1C21"
+                        BorderBrush="#272932"
+                        BorderThickness="1">
                         <StackPanel>
-                            <TextBlock
-                                Text="설치 환경 설정"
-                                FontSize="14"
-                                FontWeight="SemiBold"
-                                Foreground="#F0F3FA"
-                                Margin="0,0,0,10" />
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                <TextBlock
+                                    Text="설치 경로"
+                                    FontSize="12"
+                                    FontWeight="Medium"
+                                    Foreground="#C9CED9"
+                                    VerticalAlignment="Center" />
+                                <ui:SymbolIcon
+                                    Symbol="CheckmarkCircle20"
+                                    FontSize="15"
+                                    Foreground="#4ADE80"
+                                    Margin="6,1,0,0"
+                                    VerticalAlignment="Center"
+                                    ToolTip="{Binding PathStatusMessage}"
+                                    Visibility="{Binding IsPathValid, Converter={StaticResource BoolToVis}}" />
+                            </StackPanel>
 
-                            <TextBlock
-                                Text="마인크래프트 경로 (.minecraft)"
-                                FontSize="12"
-                                Foreground="#AAB4C8"
-                                Margin="0,0,0,4" />
                             <Grid Margin="0,0,0,4">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*" />
@@ -161,56 +159,50 @@
                                     Command="{Binding BrowseMinecraftPathCommand}"
                                     IsEnabled="{Binding IsInstalling, Converter={StaticResource InverseBool}}" />
                             </Grid>
-                            <TextBlock
-                                Text="{Binding PathStatusMessage}"
-                                FontSize="11"
-                                Foreground="#8A96AE"
-                                TextWrapping="Wrap"
-                                Margin="0,0,0,12" />
 
-                            <Grid Margin="0,0,0,4">
+                            <TextBlock
+                                Text="{Binding PathErrorMessage}"
+                                FontSize="11"
+                                Foreground="#F87171"
+                                TextWrapping="Wrap"
+                                Margin="0,2,0,4"
+                                Visibility="{Binding PathErrorMessage, Converter={StaticResource StringToVis}}" />
+
+                            <Grid Margin="0,10,0,6">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
                                 <TextBlock
                                     Grid.Column="0"
-                                    Text="할당 메모리 (JVM 최대 RAM)"
+                                    Text="마인크래프트 할당 메모리"
                                     FontSize="12"
-                                    Foreground="#AAB4C8" />
+                                    FontWeight="Medium"
+                                    Foreground="#C9CED9" />
                                 <TextBlock
                                     Grid.Column="1"
                                     Text="{Binding SystemMemorySummary}"
                                     FontSize="11"
-                                    Foreground="#7E8BA4" />
+                                    Foreground="#858B99"
+                                    VerticalAlignment="Center" />
                             </Grid>
+
                             <ComboBox
                                 ItemsSource="{Binding RamOptions}"
                                 SelectedItem="{Binding SelectedRamOption}"
                                 DisplayMemberPath="Label"
-                                IsEnabled="{Binding IsInstalling, Converter={StaticResource InverseBool}}"
-                                Margin="0,0,0,12" />
-
-                            <CheckBox
-                                Content="멀티플레이 서버 목록(servers.dat) 자동 추가"
-                                IsChecked="{Binding AddServerEntry}"
                                 IsEnabled="{Binding IsInstalling, Converter={StaticResource InverseBool}}" />
-                            <TextBlock
-                                Text="{Binding ServerAddressLabel}"
-                                FontSize="11"
-                                Foreground="#8A96AE"
-                                Margin="24,2,0,8"
-                                TextWrapping="Wrap" />
-                            <TextBlock
-                                Text="※ 설치 시 한국어(ko_kr) · GUI 크기 '4'가 자동 적용됩니다."
-                                FontSize="11"
-                                Foreground="#7EE2B8"
-                                TextWrapping="Wrap" />
                         </StackPanel>
-                    </ui:Card>
+                    </Border>
 
-                    <!-- Status Log -->
-                    <ui:Card Grid.Row="2" Padding="12" VerticalAlignment="Stretch" VerticalContentAlignment="Stretch">
+                    <!-- Always-visible Log Card -->
+                    <Border
+                        Grid.Row="2"
+                        Padding="14,12"
+                        CornerRadius="8"
+                        Background="#1B1C21"
+                        BorderBrush="#272932"
+                        BorderThickness="1">
                         <Grid>
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto" />
@@ -218,10 +210,10 @@
                             </Grid.RowDefinitions>
                             <TextBlock
                                 Grid.Row="0"
-                                Text="상태 로그"
-                                FontSize="13"
-                                FontWeight="SemiBold"
-                                Foreground="#E6EAF2"
+                                Text="로그"
+                                FontSize="12"
+                                FontWeight="Medium"
+                                Foreground="#C9CED9"
                                 Margin="0,0,0,8" />
                             <TextBox
                                 x:Name="LogTextBox"
@@ -234,175 +226,173 @@
                                 TextWrapping="Wrap"
                                 FontFamily="Consolas, Malgun Gothic"
                                 FontSize="11"
-                                Background="#0D0F14"
-                                Foreground="#B9C4D9"
-                                BorderBrush="#262C3C"
+                                Background="#111216"
+                                Foreground="#A9B1C2"
+                                BorderBrush="#242630"
                                 Padding="8"
                                 TextChanged="LogTextBox_TextChanged" />
                         </Grid>
-                    </ui:Card>
+                    </Border>
                 </Grid>
 
-                <!-- Right: Mod List -->
-                <ui:Card Grid.Column="2" Padding="14" VerticalAlignment="Stretch" VerticalContentAlignment="Stretch">
-                    <Grid>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="*" />
-                        </Grid.RowDefinitions>
-
-                        <Grid Grid.Row="0" Margin="0,0,0,10">
+                <!-- Right Column: Clean Mod List -->
+                <Border
+                    Grid.Column="2"
+                    Padding="14,12"
+                    CornerRadius="8"
+                    Background="#1B1C21"
+                    BorderBrush="#272932"
+                    BorderThickness="1">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,0,4,0">
+                        <StackPanel>
+                            <!-- Required -->
                             <TextBlock
-                                Text="설치 모드 구성 (Minecraft 1.21.1 · Fabric)"
-                                FontSize="14"
+                                Text="필수"
+                                FontSize="11"
                                 FontWeight="SemiBold"
-                                Foreground="#F0F3FA" />
-                        </Grid>
+                                Foreground="#8A90A0"
+                                Margin="2,2,0,6" />
+                            <ItemsControl ItemsSource="{Binding RequiredMods}" Margin="0,0,0,12">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border
+                                            Padding="4,7"
+                                            BorderBrush="#23252E"
+                                            BorderThickness="0,0,0,1">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <CheckBox
+                                                    Grid.Column="0"
+                                                    IsChecked="True"
+                                                    IsEnabled="False"
+                                                    VerticalAlignment="Center"
+                                                    Margin="0,0,10,0" />
+                                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="Medium" Foreground="#EEF1F7" />
+                                                    <TextBlock Text="{Binding Description}" FontSize="11" Foreground="#848A99" Margin="0,1,0,0" TextWrapping="Wrap" />
+                                                </StackPanel>
+                                                <Border
+                                                    Grid.Column="2"
+                                                    Padding="7,2"
+                                                    CornerRadius="4"
+                                                    Background="#1B2536"
+                                                    VerticalAlignment="Center"
+                                                    Visibility="{Binding StatusBadge, Converter={StaticResource StringToVis}}">
+                                                    <TextBlock Text="{Binding StatusBadge}" FontSize="11" Foreground="#8BB4F8" />
+                                                </Border>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
 
-                        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="0,0,6,0">
-                            <StackPanel>
-                                <!-- Required Mods -->
-                                <TextBlock
-                                    Text="필수 모드 (자동 포함)"
-                                    FontSize="12"
-                                    FontWeight="Bold"
-                                    Foreground="#7FB2FF"
-                                    Margin="0,0,0,6" />
-                                <ItemsControl ItemsSource="{Binding RequiredMods}" Margin="0,0,0,14">
-                                    <ItemsControl.ItemTemplate>
-                                        <DataTemplate>
-                                            <Border
-                                                Margin="0,0,0,6"
-                                                Padding="10,8"
-                                                CornerRadius="6"
-                                                Background="#181C26"
-                                                BorderBrush="#272E40"
-                                                BorderThickness="1">
-                                                <Grid>
-                                                    <Grid.ColumnDefinitions>
-                                                        <ColumnDefinition Width="Auto" />
-                                                        <ColumnDefinition Width="*" />
-                                                        <ColumnDefinition Width="Auto" />
-                                                    </Grid.ColumnDefinitions>
-                                                    <CheckBox
-                                                        Grid.Column="0"
-                                                        IsChecked="True"
-                                                        IsEnabled="False"
-                                                        VerticalAlignment="Center"
-                                                        Margin="0,0,10,0" />
-                                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                                        <StackPanel Orientation="Horizontal">
-                                                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Foreground="#F0F4FC" />
-                                                            <TextBlock Text="{Binding Version}" Margin="8,0,0,0" FontSize="11" Foreground="#7E8BA4" VerticalAlignment="Center" />
-                                                        </StackPanel>
-                                                        <TextBlock Text="{Binding Description}" FontSize="11" Foreground="#9CA8BF" Margin="0,2,0,0" TextWrapping="Wrap" />
-                                                    </StackPanel>
-                                                    <Border Grid.Column="2" Padding="8,3" CornerRadius="4" Background="#22293A" VerticalAlignment="Center">
-                                                        <TextBlock Text="{Binding StatusBadge}" FontSize="11" Foreground="#A8B8D8" />
-                                                    </Border>
-                                                </Grid>
-                                            </Border>
-                                        </DataTemplate>
-                                    </ItemsControl.ItemTemplate>
-                                </ItemsControl>
+                            <!-- Optional -->
+                            <TextBlock
+                                Text="선택"
+                                FontSize="11"
+                                FontWeight="SemiBold"
+                                Foreground="#8A90A0"
+                                Margin="2,0,0,6" />
+                            <ItemsControl ItemsSource="{Binding OptionalMods}" Margin="0,0,0,12">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border
+                                            Padding="4,7"
+                                            BorderBrush="#23252E"
+                                            BorderThickness="0,0,0,1">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <CheckBox
+                                                    Grid.Column="0"
+                                                    IsChecked="{Binding IsSelected}"
+                                                    IsEnabled="{Binding DataContext.IsInstalling, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource InverseBool}}"
+                                                    VerticalAlignment="Center"
+                                                    Margin="0,0,10,0" />
+                                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="Medium" Foreground="#EEF1F7" />
+                                                    <TextBlock Text="{Binding Description}" FontSize="11" Foreground="#848A99" Margin="0,1,0,0" TextWrapping="Wrap" />
+                                                </StackPanel>
+                                                <Border
+                                                    Grid.Column="2"
+                                                    Padding="7,2"
+                                                    CornerRadius="4"
+                                                    Background="#1B2536"
+                                                    VerticalAlignment="Center"
+                                                    Visibility="{Binding StatusBadge, Converter={StaticResource StringToVis}}">
+                                                    <TextBlock Text="{Binding StatusBadge}" FontSize="11" Foreground="#8BB4F8" />
+                                                </Border>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
 
-                                <!-- Optional Mods -->
-                                <TextBlock
-                                    Text="선택 모드 (기본 활성화 · 취향에 따라 해제 가능)"
-                                    FontSize="12"
-                                    FontWeight="Bold"
-                                    Foreground="#F5C37A"
-                                    Margin="0,0,0,6" />
-                                <ItemsControl ItemsSource="{Binding OptionalMods}" Margin="0,0,0,14">
-                                    <ItemsControl.ItemTemplate>
-                                        <DataTemplate>
-                                            <Border
-                                                Margin="0,0,0,6"
-                                                Padding="10,8"
-                                                CornerRadius="6"
-                                                Background="#181C26"
-                                                BorderBrush="#272E40"
-                                                BorderThickness="1">
-                                                <Grid>
-                                                    <Grid.ColumnDefinitions>
-                                                        <ColumnDefinition Width="Auto" />
-                                                        <ColumnDefinition Width="*" />
-                                                        <ColumnDefinition Width="Auto" />
-                                                    </Grid.ColumnDefinitions>
-                                                    <CheckBox
-                                                        Grid.Column="0"
-                                                        IsChecked="{Binding IsSelected}"
-                                                        IsEnabled="{Binding DataContext.IsInstalling, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource InverseBool}}"
-                                                        VerticalAlignment="Center"
-                                                        Margin="0,0,10,0" />
-                                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                                        <StackPanel Orientation="Horizontal">
-                                                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Foreground="#F0F4FC" />
-                                                            <TextBlock Text="{Binding Version}" Margin="8,0,0,0" FontSize="11" Foreground="#7E8BA4" VerticalAlignment="Center" />
-                                                        </StackPanel>
-                                                        <TextBlock Text="{Binding Description}" FontSize="11" Foreground="#9CA8BF" Margin="0,2,0,0" TextWrapping="Wrap" />
-                                                    </StackPanel>
-                                                    <Border Grid.Column="2" Padding="8,3" CornerRadius="4" Background="#22293A" VerticalAlignment="Center">
-                                                        <TextBlock Text="{Binding StatusBadge}" FontSize="11" Foreground="#A8B8D8" />
-                                                    </Border>
-                                                </Grid>
-                                            </Border>
-                                        </DataTemplate>
-                                    </ItemsControl.ItemTemplate>
-                                </ItemsControl>
-
-                                <!-- Optimization Mods -->
-                                <TextBlock
-                                    Text="최적화 모드 (권장 · 기본 활성화)"
-                                    FontSize="12"
-                                    FontWeight="Bold"
-                                    Foreground="#7EE2B8"
-                                    Margin="0,0,0,6" />
-                                <ItemsControl ItemsSource="{Binding OptimizationMods}">
-                                    <ItemsControl.ItemTemplate>
-                                        <DataTemplate>
-                                            <Border
-                                                Margin="0,0,0,6"
-                                                Padding="10,8"
-                                                CornerRadius="6"
-                                                Background="#181C26"
-                                                BorderBrush="#272E40"
-                                                BorderThickness="1">
-                                                <Grid>
-                                                    <Grid.ColumnDefinitions>
-                                                        <ColumnDefinition Width="Auto" />
-                                                        <ColumnDefinition Width="*" />
-                                                        <ColumnDefinition Width="Auto" />
-                                                    </Grid.ColumnDefinitions>
-                                                    <CheckBox
-                                                        Grid.Column="0"
-                                                        IsChecked="{Binding IsSelected}"
-                                                        IsEnabled="{Binding DataContext.IsInstalling, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource InverseBool}}"
-                                                        VerticalAlignment="Center"
-                                                        Margin="0,0,10,0" />
-                                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                                        <StackPanel Orientation="Horizontal">
-                                                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Foreground="#F0F4FC" />
-                                                            <TextBlock Text="{Binding Version}" Margin="8,0,0,0" FontSize="11" Foreground="#7E8BA4" VerticalAlignment="Center" />
-                                                        </StackPanel>
-                                                        <TextBlock Text="{Binding Description}" FontSize="11" Foreground="#9CA8BF" Margin="0,2,0,0" TextWrapping="Wrap" />
-                                                    </StackPanel>
-                                                    <Border Grid.Column="2" Padding="8,3" CornerRadius="4" Background="#22293A" VerticalAlignment="Center">
-                                                        <TextBlock Text="{Binding StatusBadge}" FontSize="11" Foreground="#A8B8D8" />
-                                                    </Border>
-                                                </Grid>
-                                            </Border>
-                                        </DataTemplate>
-                                    </ItemsControl.ItemTemplate>
-                                </ItemsControl>
-                            </StackPanel>
-                        </ScrollViewer>
-                    </Grid>
-                </ui:Card>
+                            <!-- Optimization -->
+                            <TextBlock
+                                Text="최적화"
+                                FontSize="11"
+                                FontWeight="SemiBold"
+                                Foreground="#8A90A0"
+                                Margin="2,0,0,6" />
+                            <ItemsControl ItemsSource="{Binding OptimizationMods}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border
+                                            Padding="4,7"
+                                            BorderBrush="#23252E"
+                                            BorderThickness="0,0,0,1">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <CheckBox
+                                                    Grid.Column="0"
+                                                    IsChecked="{Binding IsSelected}"
+                                                    IsEnabled="{Binding DataContext.IsInstalling, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource InverseBool}}"
+                                                    VerticalAlignment="Center"
+                                                    Margin="0,0,10,0" />
+                                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="Medium" Foreground="#EEF1F7" />
+                                                    <TextBlock Text="{Binding Description}" FontSize="11" Foreground="#848A99" Margin="0,1,0,0" TextWrapping="Wrap" />
+                                                </StackPanel>
+                                                <Border
+                                                    Grid.Column="2"
+                                                    Padding="7,2"
+                                                    CornerRadius="4"
+                                                    Background="#1B2536"
+                                                    VerticalAlignment="Center"
+                                                    Visibility="{Binding StatusBadge, Converter={StaticResource StringToVis}}">
+                                                    <TextBlock Text="{Binding StatusBadge}" FontSize="11" Foreground="#8BB4F8" />
+                                                </Border>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
             </Grid>
 
-            <!-- Bottom Progress & Actions -->
-            <ui:Card Grid.Row="3" Margin="0,12,0,0" Padding="14">
+            <!-- Bottom Progress & Action -->
+            <Border
+                Grid.Row="3"
+                Margin="0,12,0,0"
+                Padding="14,12"
+                CornerRadius="8"
+                Background="#1B1C21"
+                BorderBrush="#272932"
+                BorderThickness="1">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
@@ -419,35 +409,30 @@
                             <TextBlock
                                 Grid.Column="0"
                                 Text="{Binding ProgressStatusText}"
-                                FontSize="13"
-                                FontWeight="SemiBold"
-                                Foreground="#EEF2FA" />
+                                FontSize="12"
+                                FontWeight="Medium"
+                                Foreground="#E5E8F0" />
                             <TextBlock
                                 Grid.Column="1"
                                 Text="{Binding OverallProgress, StringFormat={}{0:F0}%}"
-                                FontSize="13"
-                                FontWeight="Bold"
-                                Foreground="#8EB2FF" />
+                                FontSize="12"
+                                FontWeight="SemiBold"
+                                Foreground="#7DA8F5" />
                         </Grid>
 
                         <ProgressBar
                             Value="{Binding OverallProgress}"
                             Maximum="100"
-                            Height="8"
-                            Margin="0,0,0,6" />
-
-                        <ProgressBar
-                            Value="{Binding ItemProgress}"
-                            Maximum="100"
-                            Height="4"
-                            Opacity="0.75" />
+                            Height="6"
+                            Foreground="#4B83E5"
+                            Background="#262934" />
                     </StackPanel>
 
                     <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
                         <ui:Button
-                            Content="설치 폴더 열기"
+                            Content="폴더 열기"
                             Appearance="Secondary"
-                            Padding="14,10"
+                            Padding="14,9"
                             Margin="0,0,8,0"
                             Command="{Binding OpenGameDirCommand}"
                             Visibility="{Binding IsInstallCompleted, Converter={StaticResource BoolToVis}}" />
@@ -455,22 +440,23 @@
                         <ui:Button
                             Content="취소"
                             Appearance="Danger"
-                            Padding="18,10"
+                            Padding="16,9"
                             Command="{Binding CancelInstallCommand}"
                             Visibility="{Binding IsInstalling, Converter={StaticResource BoolToVis}}" />
 
                         <ui:Button
-                            Content="설치 시작"
-                            Appearance="Primary"
-                            Icon="{ui:SymbolIcon ArrowDownload24}"
-                            Padding="22,10"
+                            Content="설치"
+                            Background="#3B74D8"
+                            BorderBrush="#4A83E8"
+                            Foreground="#FFFFFF"
+                            Padding="24,9"
                             FontWeight="SemiBold"
                             Command="{Binding InstallCommand}"
                             IsEnabled="{Binding CanStartInstall}"
                             Visibility="{Binding IsInstalling, Converter={StaticResource InverseBoolToVis}}" />
                     </StackPanel>
                 </Grid>
-            </ui:Card>
+            </Border>
         </Grid>
     </Grid>
 </ui:FluentWindow>

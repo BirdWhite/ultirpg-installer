@@ -40,10 +40,10 @@ public sealed class ModInstallerService
             if (File.Exists(deselectedPath))
             {
                 File.Delete(deselectedPath);
-                log?.Report($"선택 해제된 모드 제거: {deselected.Filename}");
+                log?.Report($"[제외] {deselected.Name}");
             }
 
-            modStatusCallback?.Invoke(deselected.Id, "제외됨");
+            modStatusCallback?.Invoke(deselected.Id, "제외");
         }
 
         int totalItems = selectedMods.Count + extraFiles.Count;
@@ -53,26 +53,26 @@ public sealed class ModInstallerService
         {
             ct.ThrowIfCancellationRequested();
             string destPath = Path.Combine(modsDir, mod.Filename);
-            modStatusCallback?.Invoke(mod.Id, "확인 중...");
+            modStatusCallback?.Invoke(mod.Id, "확인 중");
 
             if (await HashVerifier.VerifyFileAsync(destPath, mod.Sha256, mod.Sha512, ct).ConfigureAwait(false))
             {
-                log?.Report($"[유지] {mod.Name} ({mod.Filename}) - 무결성 확인 완료");
-                modStatusCallback?.Invoke(mod.Id, "최신");
+                log?.Report($"[확인] {mod.Name} (이미 설치됨)");
+                modStatusCallback?.Invoke(mod.Id, "설치됨");
                 completedItems++;
                 progress?.Report(new InstallProgress
                 {
                     CompletedItems = completedItems,
                     TotalItems = totalItems,
                     CurrentItemName = mod.Name,
-                    StatusText = $"{mod.Name} 확인 완료 (이미 설치됨)",
+                    StatusText = $"{mod.Name} 확인 완료",
                     ItemPercent = 0
                 });
                 continue;
             }
 
             modStatusCallback?.Invoke(mod.Id, "다운로드 중");
-            log?.Report($"[다운로드] {mod.Name} {mod.Version} -> {mod.Filename}");
+            log?.Report($"[다운로드] {mod.Name}");
 
             await DownloadAndVerifyAsync(
                 mod.Url,
@@ -86,7 +86,7 @@ public sealed class ModInstallerService
                 progress,
                 ct).ConfigureAwait(false);
 
-            modStatusCallback?.Invoke(mod.Id, "설치 완료");
+            modStatusCallback?.Invoke(mod.Id, "완료");
             completedItems++;
             progress?.Report(new InstallProgress
             {

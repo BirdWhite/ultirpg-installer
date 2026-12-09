@@ -26,7 +26,7 @@ ultirpg-installer/
     │   ├── Compatibility/          # net48 호환성 헬퍼
     │   ├── Constants/AppConstants.cs
     │   ├── Models/                 # 매니페스트/옵션/진행률/UI 아이템 모델
-    │   ├── Services/               # 매니페스트, 경로, 해시, Fabric, 프로필, 모드, NBT 서비스
+    │   ├── Services/               # 매니페스트, 경로, 해시, Fabric, 프로필, 모드, 옵션 서비스
     │   ├── ViewModels/             # MainViewModel (CommunityToolkit.Mvvm)
     │   └── Views/                  # MainWindow.xaml (FluentWindow 다크모드)
     └── UltiRpgInstaller.Tests/     # xUnit 단위 테스트
@@ -64,8 +64,5 @@ ultirpg-installer/
    - 새로 받아야 하는 파일은 `.downloading` 임시 파일로 스트리밍 다운로드한 뒤 해시를 검증하고 통과 시에만 원자적으로 최종 파일명으로 이동합니다. (실패/취소 시 `.downloading` 즉시 삭제)
    - 매니페스트에 등록된 선택 모드 중 유저가 체크 해제한 항목의 정확한 파일명이 `mods/`에 존재하면 정리합니다.
    - 향후 셰이더팩/리소스팩/설정 파일 확장을 위해 `files[]` 항목도 동일한 해시 검증 및 `overwrite` 정책으로 `<gameDir>\<targetDir>`에 설치합니다.
-5. **서버 목록 자동 등록 (`ServersDatService` + `NbtDocument`)**
-   - 옵션 활성화 및 `server.address`가 유효한 경우 `<gameDir>\servers.dat`를 비압축 Big-Endian NBT로 읽거나 생성합니다.
-   - 기존 `servers.dat`가 있으면 `servers.dat.bak.yyyyMMdd_HHmmss` 백업을 생성하고, 동일한 IP(대소문자 무시)가 없을 때만 `{ name, ip }` 엔트리를 추가합니다.
-6. **게임 기본 설정 강제 적용 (`GameOptionsService`)**
+5. **게임 기본 설정 강제 적용 (`GameOptionsService`)**
    - `<gameDir>\options.txt`에 매니페스트의 `gameOptions`(`lang:ko_kr`, `guiScale:4`)를 UTF-8(BOM 없음)으로 강제 적용하고, 기존 유저의 다른 옵션 줄은 그대로 보존합니다.
