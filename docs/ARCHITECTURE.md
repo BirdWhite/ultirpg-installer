@@ -64,5 +64,5 @@ ultirpg-installer/
    - 새로 받아야 하는 파일은 `.downloading` 임시 파일로 스트리밍 다운로드한 뒤 해시를 검증하고 통과 시에만 원자적으로 최종 파일명으로 이동합니다. (실패/취소 시 `.downloading` 즉시 삭제)
    - 매니페스트에 등록된 선택 모드 중 유저가 체크 해제한 항목의 정확한 파일명이 `mods/`에 존재하면 정리합니다.
    - 향후 셰이더팩/리소스팩/설정 파일 확장을 위해 `files[]` 항목도 동일한 해시 검증 및 `overwrite` 정책으로 `<gameDir>\<targetDir>`에 설치합니다.
-5. **게임 기본 설정 및 조작키 프리셋 병합 (`GameOptionsService`)**
-   - `<gameDir>\options.txt`에 매니페스트의 `gameOptions`(`lang:ko_kr`, `guiScale:4`)를 UTF-8(BOM 없음)으로 강제 적용하고, `defaultGameOptions`(무충돌 조작키 프리셋)는 **유저 파일에 해당 키가 없을 때만** 추가해 기존 유저의 커스텀 키·그래픽·볼륨 설정을 보존합니다.
+5. **게임 기본 설정 및 권장 조작키 프리셋 강제 적용 (`GameOptionsService`)**
+   - `<gameDir>\options.txt`에 매니페스트의 `gameOptions`(`lang:ko_kr`, `guiScale:4` 및 무충돌 `key_*` 조작키 프리셋)를 UTF-8(BOM 없음)으로 강제 적용해 기존 충돌 키를 초기화하며, 그래픽·FOV·마우스 감도·볼륨 등 나머지 유저 설정 줄은 그대로 보존합니다.

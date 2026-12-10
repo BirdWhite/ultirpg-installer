@@ -60,59 +60,37 @@ public sealed class GameOptionsServiceTests : IDisposable
     }
 
     [Fact]
-    public async Task ApplyOptionsAsync_WritesDefaultOptionsWhenMissing()
-    {
-        var service = new GameOptionsService();
-        var enforced = new Dictionary<string, string>
-        {
-            ["lang"] = "ko_kr",
-            ["guiScale"] = "4"
-        };
-        var defaults = new Dictionary<string, string>
-        {
-            ["key_key.ultirpg.skill_1"] = "key.keyboard.r",
-            ["key_key.push_to_talk"] = "key.keyboard.left.alt"
-        };
-
-        await service.ApplyOptionsAsync(_tempDir, enforced, defaults);
-
-        string[] lines = File.ReadAllLines(Path.Combine(_tempDir, "options.txt"), Encoding.UTF8);
-        Assert.Contains("lang:ko_kr", lines);
-        Assert.Contains("guiScale:4", lines);
-        Assert.Contains("key_key.ultirpg.skill_1:key.keyboard.r", lines);
-        Assert.Contains("key_key.push_to_talk:key.keyboard.left.alt", lines);
-    }
-
-    [Fact]
-    public async Task ApplyOptionsAsync_PreservesExistingUserKeysWhileApplyingMissingDefaults()
+    public async Task ApplyOptionsAsync_ForciblyResetsConflictingKeysWhilePreservingNonKeySettings()
     {
         Directory.CreateDirectory(_tempDir);
         string optionsPath = Path.Combine(_tempDir, "options.txt");
         File.WriteAllText(
             optionsPath,
-            "lang:en_us\nkey_key.ultirpg.skill_1:key.mouse.4\n",
+            "fov:0.5\nlang:en_us\nguiScale:2\nkey_key.voice_chat:key.keyboard.v\nkey_key.journeymap.map_toggle_alt:key.keyboard.j\nrenderDistance:12\n",
             new UTF8Encoding(false));
 
         var service = new GameOptionsService();
         var enforced = new Dictionary<string, string>
         {
             ["lang"] = "ko_kr",
-            ["guiScale"] = "4"
-        };
-        var defaults = new Dictionary<string, string>
-        {
-            ["key_key.ultirpg.skill_1"] = "key.keyboard.r",
-            ["key_key.ultirpg.skill_2"] = "key.keyboard.z"
+            ["guiScale"] = "4",
+            ["key_key.voice_chat"] = "key.keyboard.u",
+            ["key_key.journeymap.map_toggle_alt"] = "key.keyboard.m",
+            ["key_key.ultirpg.skill_1"] = "key.keyboard.r"
         };
 
-        await service.ApplyOptionsAsync(_tempDir, enforced, defaults);
+        await service.ApplyOptionsAsync(_tempDir, enforced);
 
         string[] lines = File.ReadAllLines(optionsPath, Encoding.UTF8);
+        Assert.Contains("fov:0.5", lines);
+        Assert.Contains("renderDistance:12", lines);
         Assert.Contains("lang:ko_kr", lines);
         Assert.Contains("guiScale:4", lines);
-        Assert.Contains("key_key.ultirpg.skill_1:key.mouse.4", lines);
-        Assert.DoesNotContain("key_key.ultirpg.skill_1:key.keyboard.r", lines);
-        Assert.Contains("key_key.ultirpg.skill_2:key.keyboard.z", lines);
+        Assert.Contains("key_key.voice_chat:key.keyboard.u", lines);
+        Assert.Contains("key_key.journeymap.map_toggle_alt:key.keyboard.m", lines);
+        Assert.Contains("key_key.ultirpg.skill_1:key.keyboard.r", lines);
+        Assert.DoesNotContain("key_key.voice_chat:key.keyboard.v", lines);
+        Assert.DoesNotContain("key_key.journeymap.map_toggle_alt:key.keyboard.j", lines);
     }
 
     public void Dispose()

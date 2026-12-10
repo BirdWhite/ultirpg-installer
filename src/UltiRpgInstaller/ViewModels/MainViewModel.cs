@@ -288,7 +288,6 @@ public sealed partial class MainViewModel : ObservableObject
             await _gameOptionsService.ApplyOptionsAsync(
                 gameDir,
                 _manifest.GameOptions,
-                _manifest.DefaultGameOptions,
                 logProgress,
                 ct);
 

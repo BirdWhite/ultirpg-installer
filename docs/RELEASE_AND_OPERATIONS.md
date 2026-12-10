@@ -14,7 +14,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\update-manifest.ps1
 
 `manifest/mods.json`은 빌드 시 `.exe` 내부에 내장됩니다.
 
-1. `manifest/mods.json`에서 모드 목록이나 `gameOptions` / `defaultGameOptions`를 수정합니다. (또는 `scripts/update-manifest.ps1` 실행)
+1. `manifest/mods.json`에서 모드 목록이나 `gameOptions`를 수정합니다. (또는 `scripts/update-manifest.ps1` 실행)
 2. 아래 명령으로 로컬에서 테스트 및 단일 `.exe`를 빌드합니다.
 3. 단일 `release` 태그 자산을 덮어쓰기 업로드해 고정 다운로드 URL을 유지합니다.
 

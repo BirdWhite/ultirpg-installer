@@ -15,17 +15,22 @@ $Headers = @{
     "User-Agent" = "UltiRPG/ultirpg-installer/1.1.0 (https://github.com/UltiRPG/ultirpg-installer)"
 }
 
-$existingDefaultGameOptions = [ordered]@{}
+$existingGameOptions = [ordered]@{
+    lang     = "ko_kr"
+    guiScale = "4"
+}
 if (Test-Path $OutputPath) {
     try {
         $existingManifest = Get-Content -Path $OutputPath -Raw -Encoding UTF8 | ConvertFrom-Json
-        if ($existingManifest.defaultGameOptions) {
-            foreach ($prop in $existingManifest.defaultGameOptions.PSObject.Properties) {
-                $existingDefaultGameOptions[$prop.Name] = [string]$prop.Value
+        if ($existingManifest.gameOptions) {
+            foreach ($prop in $existingManifest.gameOptions.PSObject.Properties) {
+                $existingGameOptions[$prop.Name] = [string]$prop.Value
             }
         }
+        $existingGameOptions["lang"] = "ko_kr"
+        $existingGameOptions["guiScale"] = "4"
     } catch {
-        Write-Warning "Failed to read existing defaultGameOptions from ${OutputPath}: $_"
+        Write-Warning "Failed to read existing gameOptions from ${OutputPath}: $_"
     }
 }
 
@@ -164,11 +169,7 @@ $manifest = [ordered]@{
         defaultRamGb = 8
         icon         = "Enchanting_Table"
     }
-    gameOptions         = [ordered]@{
-        lang     = "ko_kr"
-        guiScale = "4"
-    }
-    defaultGameOptions  = $existingDefaultGameOptions
+    gameOptions         = $existingGameOptions
     mods                = $modsResult
     files               = @()
 }

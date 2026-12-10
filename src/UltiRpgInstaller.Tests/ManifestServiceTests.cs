@@ -49,11 +49,13 @@ public sealed class ManifestServiceTests
             manifest.Mods.Where(m => m.Category == "optional"),
             m => Assert.True(m.DefaultEnabled));
 
-        Assert.Equal("key.keyboard.r", manifest.DefaultGameOptions["key_key.ultirpg.skill_1"]);
-        Assert.Equal("key.keyboard.left.alt", manifest.DefaultGameOptions["key_key.push_to_talk"]);
-        Assert.Equal("key.keyboard.m", manifest.DefaultGameOptions["key_key.journeymap.map_toggle_alt"]);
+        Assert.Equal("key.keyboard.r", manifest.GameOptions["key_key.ultirpg.skill_1"]);
+        Assert.Equal("key.keyboard.left.alt", manifest.GameOptions["key_key.push_to_talk"]);
+        Assert.Equal("key.keyboard.m", manifest.GameOptions["key_key.journeymap.map_toggle_alt"]);
 
-        List<string> boundKeyValues = manifest.DefaultGameOptions.Values
+        List<string> boundKeyValues = manifest.GameOptions
+            .Where(kv => kv.Key.StartsWith("key_", StringComparison.Ordinal))
+            .Select(kv => kv.Value)
             .Where(v => !string.Equals(v, "key.keyboard.unknown", StringComparison.Ordinal))
             .ToList();
         Assert.Equal(boundKeyValues.Count, boundKeyValues.Distinct(StringComparer.Ordinal).Count());

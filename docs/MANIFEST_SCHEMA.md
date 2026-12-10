@@ -13,8 +13,7 @@
 | `minecraftVersion` | `string` | 예 | 대상 마인크래프트 버전 (예: `"1.21.1"`) |
 | `fabricLoaderVersion` | `string` | 예 | 고정(pinned) Fabric Loader 버전 (예: `"0.20.1"`) |
 | `profile` | `object` | 예 | 런처 프로필 및 독립 `gameDir` 설정 |
-| `gameOptions` | `object` | 아니오 | `<gameDir>\options.txt`에 강제 적용할 키-값 맵 (`lang: "ko_kr"`, `guiScale: "4"`) |
-| `defaultGameOptions` | `object` | 아니오 | `<gameDir>\options.txt`에 누락된 키만 채워 넣을 기본 프리셋(무충돌 `key_*` 조작키 맵, 기존 유저 값 보존) |
+| `gameOptions` | `object` | 아니오 | `<gameDir>\options.txt`에 강제 적용할 키-값 맵 (`lang: "ko_kr"`, `guiScale: "4"` + 무충돌 `key_*` 조작키 프리셋) |
 | `mods` | `array` | 예 | Modrinth / GitHub Releases 기반 설치 대상 모드 목록 |
 | `files` | `array` | 아니오 | 셰이더팩/리소스팩/설정 파일 등 확장 파일 목록 (기본 `[]`) |
 
@@ -32,12 +31,11 @@
 
 ---
 
-## 3. `gameOptions` 및 `defaultGameOptions` 객체
+## 3. `gameOptions` 객체
 
 | 필드 | 타입 | 설명 |
 | --- | --- | --- |
-| `gameOptions` | `Record<string, string>` | 설치 시 `options.txt`에 강제 덮어쓰기 반영할 바닐라 설정 (예: `"lang": "ko_kr"`, `"guiScale": "4"`) |
-| `defaultGameOptions` | `Record<string, string>` | `options.txt`에 **해당 키가 없을 때만** 추가되는 기본 프리셋 (무충돌 `key_*` 조작키, 기존 유저 변경값 보존) |
+| `gameOptions` | `Record<string, string>` | 설치 시 `options.txt`에 강제 덮어쓰기 반영할 설정 (`"lang": "ko_kr"`, `"guiScale": "4"` 및 무충돌 `key_*` 조작키 프리셋). 그래픽·음량 등 나머지 줄은 보존됨 |
 
 ---
 
