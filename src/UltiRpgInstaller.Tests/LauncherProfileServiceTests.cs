@@ -59,6 +59,7 @@ public sealed class LauncherProfileServiceTests : IDisposable
 
         JsonObject ulti = root["profiles"]!["ultirpg"]!.AsObject();
         Assert.Equal("얼티메이트 RPG", ulti["name"]!.GetValue<string>());
+        Assert.Equal("Enchanting_Table", ulti["icon"]!.GetValue<string>());
         Assert.Equal("fabric-loader-0.20.1-1.21.1", ulti["lastVersionId"]!.GetValue<string>());
         Assert.Equal(gameDir, ulti["gameDir"]!.GetValue<string>());
         Assert.Contains("-Xmx6G", ulti["javaArgs"]!.GetValue<string>());

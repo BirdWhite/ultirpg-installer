@@ -27,6 +27,7 @@
 | `name` | `string` | 런처에 표시될 프로필 이름 (예: `"얼티메이트 RPG"`) |
 | `gameDirName` | `string` | `.minecraft` 하위 독립 폴더명 (예: `"UltiRPG"`) |
 | `defaultRamGb` | `number` | UI 기본 선택 RAM(GB) (기본 `8`) |
+| `icon` | `string` | 런처 프로필 기본 아이콘 이름 (기본 `"Enchanting_Table"`) |
 
 ---
 

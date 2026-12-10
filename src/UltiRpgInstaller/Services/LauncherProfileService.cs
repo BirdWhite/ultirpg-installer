@@ -66,7 +66,9 @@ public sealed class LauncherProfileService
 
         profileEntry["name"] = profileConfig.Name;
         profileEntry["type"] = "custom";
-        profileEntry["icon"] = profileEntry["icon"]?.GetValue<string>() ?? "Furnace";
+        profileEntry["icon"] = string.IsNullOrWhiteSpace(profileConfig.Icon)
+            ? "Enchanting_Table"
+            : profileConfig.Icon;
         profileEntry["lastUsed"] = nowIso;
         profileEntry["lastVersionId"] = fabricVersionId;
         profileEntry["gameDir"] = gameDir;

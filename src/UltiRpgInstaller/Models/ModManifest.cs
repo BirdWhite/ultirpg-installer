@@ -46,4 +46,7 @@ public sealed class ProfileConfig
 
     [JsonPropertyName("defaultRamGb")]
     public int DefaultRamGb { get; set; } = 8;
+
+    [JsonPropertyName("icon")]
+    public string Icon { get; set; } = "Enchanting_Table";
 }

@@ -126,6 +126,7 @@ $manifest = [ordered]@{
         name         = "얼티메이트 RPG"
         gameDirName  = "UltiRPG"
         defaultRamGb = 8
+        icon         = "Enchanting_Table"
     }
     gameOptions         = [ordered]@{
         lang     = "ko_kr"
