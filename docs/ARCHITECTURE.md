@@ -4,10 +4,10 @@ Minecraft 1.21.1 (`얼티메이트 RPG` · Fabric) 서버 유저를 위한 Windo
 
 ---
 
-## 1. 핵심 구조: 내장 매니페스트 + Modrinth 실시간 다운로드
+## 1. 핵심 구조: 내장 매니페스트 + 공식 CDN / GitHub Releases 다운로드
 
 - **설치기 `.exe` 내부에 `.jar` 모드를 포함하지 않습니다.**
-- `manifest/mods.json`은 빌드 시 설치기 `.exe` 내부 리소스(`EmbeddedResource`)로 함께 포함되며, 설치 시 이 목록을 바탕으로 **Modrinth 공식 CDN**에서 모드를 직접 다운로드합니다.
+- `manifest/mods.json`은 빌드 시 설치기 `.exe` 내부 리소스(`EmbeddedResource`)로 함께 포함되며, 설치 시 이 목록을 바탕으로 **Modrinth 공식 CDN** 및 **`UltiRPG/ultirpg-client` GitHub Releases**에서 모드를 직접 다운로드합니다.
 - 일회성 시즌 서버 운영에 맞춰 **Fabric Loader 및 모든 모드 버전을 안정 버전으로 고정(pin)**하며, 실행 중 원격 매니페스트를 별도로 조회하지 않아 네트워크 오류나 버전 불일치 없이 즉시 실행됩니다.
 - 단순하고 견고한 **다운로드 + SHA-256 무결성 검증** 흐름을 유지합니다.
 
@@ -64,5 +64,5 @@ ultirpg-installer/
    - 새로 받아야 하는 파일은 `.downloading` 임시 파일로 스트리밍 다운로드한 뒤 해시를 검증하고 통과 시에만 원자적으로 최종 파일명으로 이동합니다. (실패/취소 시 `.downloading` 즉시 삭제)
    - 매니페스트에 등록된 선택 모드 중 유저가 체크 해제한 항목의 정확한 파일명이 `mods/`에 존재하면 정리합니다.
    - 향후 셰이더팩/리소스팩/설정 파일 확장을 위해 `files[]` 항목도 동일한 해시 검증 및 `overwrite` 정책으로 `<gameDir>\<targetDir>`에 설치합니다.
-5. **게임 기본 설정 강제 적용 (`GameOptionsService`)**
-   - `<gameDir>\options.txt`에 매니페스트의 `gameOptions`(`lang:ko_kr`, `guiScale:4`)를 UTF-8(BOM 없음)으로 강제 적용하고, 기존 유저의 다른 옵션 줄은 그대로 보존합니다.
+5. **게임 기본 설정 및 조작키 프리셋 병합 (`GameOptionsService`)**
+   - `<gameDir>\options.txt`에 매니페스트의 `gameOptions`(`lang:ko_kr`, `guiScale:4`)를 UTF-8(BOM 없음)으로 강제 적용하고, `defaultGameOptions`(무충돌 조작키 프리셋)는 **유저 파일에 해당 키가 없을 때만** 추가해 기존 유저의 커스텀 키·그래픽·볼륨 설정을 보존합니다.

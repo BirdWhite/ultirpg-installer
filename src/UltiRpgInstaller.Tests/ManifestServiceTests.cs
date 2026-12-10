@@ -9,7 +9,7 @@ namespace UltiRpgInstaller.Tests;
 public sealed class ManifestServiceTests
 {
     [Fact]
-    public async Task LoadManifestAsync_LoadsEmbeddedManifestWithExpectedTenMods()
+    public async Task LoadManifestAsync_LoadsEmbeddedManifestWithExpectedElevenModsAndKeyPreset()
     {
         var service = new ManifestService();
 
@@ -22,22 +22,41 @@ public sealed class ManifestServiceTests
         Assert.Equal("Enchanting_Table", manifest.Profile.Icon);
         Assert.Equal("ko_kr", manifest.GameOptions["lang"]);
         Assert.Equal("4", manifest.GameOptions["guiScale"]);
-        Assert.Equal(10, manifest.Mods.Count);
+        Assert.Equal(11, manifest.Mods.Count);
 
         foreach (var mod in manifest.Mods)
         {
-            Assert.StartsWith("https://cdn.modrinth.com/", mod.Url);
+            Assert.True(
+                mod.Url.StartsWith("https://cdn.modrinth.com/", StringComparison.Ordinal) ||
+                mod.Url.StartsWith("https://github.com/UltiRPG/", StringComparison.Ordinal),
+                $"Unexpected download URL for {mod.Id}: {mod.Url}");
             Assert.Matches(new Regex("^[0-9a-f]{64}$"), mod.Sha256);
             Assert.EndsWith(".jar", mod.Filename, StringComparison.OrdinalIgnoreCase);
         }
 
-        Assert.Equal(3, manifest.Mods.Count(m => m.Category == "required"));
+        ModEntry ultiClient = Assert.Single(manifest.Mods, m => m.Id == "ultirpg-client");
+        Assert.Equal("required", ultiClient.Category);
+        Assert.Equal("ultirpg-client.jar", ultiClient.Filename);
+        Assert.Equal(
+            "https://github.com/UltiRPG/ultirpg-client/releases/latest/download/ultirpg-client.jar",
+            ultiClient.Url);
+
+        Assert.Equal(4, manifest.Mods.Count(m => m.Category == "required"));
         Assert.Equal(5, manifest.Mods.Count(m => m.Category == "optimization"));
         Assert.Equal(2, manifest.Mods.Count(m => m.Category == "optional"));
         Assert.DoesNotContain(manifest.Mods, m => m.Id == "imblocker-original");
         Assert.All(
             manifest.Mods.Where(m => m.Category == "optional"),
             m => Assert.True(m.DefaultEnabled));
+
+        Assert.Equal("key.keyboard.r", manifest.DefaultGameOptions["key_key.ultirpg.skill_1"]);
+        Assert.Equal("key.keyboard.left.alt", manifest.DefaultGameOptions["key_key.push_to_talk"]);
+        Assert.Equal("key.keyboard.m", manifest.DefaultGameOptions["key_key.journeymap.map_toggle_alt"]);
+
+        List<string> boundKeyValues = manifest.DefaultGameOptions.Values
+            .Where(v => !string.Equals(v, "key.keyboard.unknown", StringComparison.Ordinal))
+            .ToList();
+        Assert.Equal(boundKeyValues.Count, boundKeyValues.Distinct(StringComparer.Ordinal).Count());
     }
 
     [Fact]
@@ -49,7 +68,7 @@ public sealed class ManifestServiceTests
         ModManifest manifest = await service.LoadManifestAsync(repoManifestPath);
 
         Assert.Equal("1.21.1", manifest.MinecraftVersion);
-        Assert.Equal(10, manifest.Mods.Count);
+        Assert.Equal(11, manifest.Mods.Count);
     }
 
     private static string FindRepoManifestPath()

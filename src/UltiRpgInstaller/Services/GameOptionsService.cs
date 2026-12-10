@@ -8,10 +8,11 @@ public sealed class GameOptionsService
     public async Task ApplyOptionsAsync(
         string gameDirectory,
         IReadOnlyDictionary<string, string> enforcedOptions,
+        IReadOnlyDictionary<string, string>? defaultOptions = null,
         IProgress<string>? log = null,
         CancellationToken ct = default)
     {
-        if (enforcedOptions.Count == 0)
+        if (enforcedOptions.Count == 0 && (defaultOptions is null || defaultOptions.Count == 0))
         {
             return;
         }
@@ -48,6 +49,9 @@ public sealed class GameOptionsService
                         writtenKeys.Add(key);
                         continue;
                     }
+
+                    // Preserve user-customized values without letting defaultOptions overwrite them.
+                    writtenKeys.Add(key);
                 }
 
                 outputLines.Add(line);
@@ -63,6 +67,18 @@ public sealed class GameOptionsService
             }
         }
 
+        if (defaultOptions is not null)
+        {
+            foreach (KeyValuePair<string, string> kvp in defaultOptions)
+            {
+                if (!writtenKeys.Contains(kvp.Key))
+                {
+                    outputLines.Add($"{kvp.Key}:{kvp.Value}");
+                    writtenKeys.Add(kvp.Key);
+                }
+            }
+        }
+
         string finalText = string.Join("\n", outputLines) + "\n";
         string tempPath = optionsPath + ".tmp";
         await FileCompat.WriteAllTextAsync(
@@ -73,6 +89,8 @@ public sealed class GameOptionsService
 
         FileCompat.MoveOverwrite(tempPath, optionsPath);
 
-        log?.Report("기본 게임 설정 적용 완료 (한국어 · GUI 크기 4)");
+        log?.Report(defaultOptions is { Count: > 0 }
+            ? "기본 게임 설정 및 조작키 프리셋 적용 완료 (한국어 · GUI 크기 4)"
+            : "기본 게임 설정 적용 완료 (한국어 · GUI 크기 4)");
     }
 }

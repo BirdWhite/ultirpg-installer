@@ -26,6 +26,9 @@ public sealed class ModManifest
         ["guiScale"] = "4"
     };
 
+    [JsonPropertyName("defaultGameOptions")]
+    public Dictionary<string, string> DefaultGameOptions { get; set; } = new();
+
     [JsonPropertyName("mods")]
     public List<ModEntry> Mods { get; set; } = [];
 

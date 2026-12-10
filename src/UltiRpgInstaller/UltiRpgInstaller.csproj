@@ -12,7 +12,7 @@
     <GenerateBindingRedirectsOutputType>true</GenerateBindingRedirectsOutputType>
     <AssemblyName>UltiRpgInstaller</AssemblyName>
     <RootNamespace>UltiRpgInstaller</RootNamespace>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <Product>얼티메이트 마인크래프트 RPG 서버 간편 설치기</Product>
     <Description>얼티메이트 마인크래프트 1.21.1 RPG 서버 간편 설치기</Description>
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>

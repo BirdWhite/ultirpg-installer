@@ -12,7 +12,21 @@ if ([string]::IsNullOrWhiteSpace($OutputPath)) {
 }
 
 $Headers = @{
-    "User-Agent" = "UltiRPG/ultirpg-installer/1.0.0 (https://github.com/UltiRPG/ultirpg-installer)"
+    "User-Agent" = "UltiRPG/ultirpg-installer/1.1.0 (https://github.com/UltiRPG/ultirpg-installer)"
+}
+
+$existingDefaultGameOptions = [ordered]@{}
+if (Test-Path $OutputPath) {
+    try {
+        $existingManifest = Get-Content -Path $OutputPath -Raw -Encoding UTF8 | ConvertFrom-Json
+        if ($existingManifest.defaultGameOptions) {
+            foreach ($prop in $existingManifest.defaultGameOptions.PSObject.Properties) {
+                $existingDefaultGameOptions[$prop.Name] = [string]$prop.Value
+            }
+        }
+    } catch {
+        Write-Warning "Failed to read existing defaultGameOptions from ${OutputPath}: $_"
+    }
 }
 
 Write-Host "[1/3] Querying Fabric Meta API for Minecraft $MinecraftVersion..."
@@ -54,6 +68,28 @@ try {
     $gameVersionsJson = '["' + $MinecraftVersion + '"]'
     $loadersEncoded = [System.Uri]::EscapeDataString($loadersJson)
     $gameVersionsEncoded = [System.Uri]::EscapeDataString($gameVersionsJson)
+
+    $ultiClientUrl = "https://github.com/UltiRPG/ultirpg-client/releases/latest/download/ultirpg-client.jar"
+    $ultiClientFile = Join-Path $tempDir "ultirpg-client.jar"
+    Write-Host "  - ultirpg-client (release) -> ultirpg-client.jar"
+    Invoke-WebRequest -Uri $ultiClientUrl -Headers $Headers -OutFile $ultiClientFile -UseBasicParsing
+    $ultiClientSha256 = (Get-FileHash -Path $ultiClientFile -Algorithm SHA256).Hash.ToLowerInvariant()
+    $ultiClientSize = (Get-Item -Path $ultiClientFile).Length
+    Remove-Item -Path $ultiClientFile -Force
+
+    $modsResult.Add([ordered]@{
+        id             = "ultirpg-client"
+        name           = "UltiRPG Client"
+        description    = "전용 스킬·메뉴 단축키 모드"
+        category       = "required"
+        defaultEnabled = $true
+        version        = "0.1.0"
+        filename       = "ultirpg-client.jar"
+        url            = $ultiClientUrl
+        size           = [int64]$ultiClientSize
+        sha256         = $ultiClientSha256
+        sha512         = ""
+    })
 
     foreach ($mod in $modDefinitions) {
         $slug = $mod.id
@@ -132,6 +168,7 @@ $manifest = [ordered]@{
         lang     = "ko_kr"
         guiScale = "4"
     }
+    defaultGameOptions  = $existingDefaultGameOptions
     mods                = $modsResult
     files               = @()
 }

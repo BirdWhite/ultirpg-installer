@@ -5,7 +5,7 @@ public static class AppConstants
     public const string RepoOwner = "UltiRPG";
     public const string RepoName = "ultirpg-installer";
     public const string UserAgent =
-        $"{RepoOwner}/{RepoName}/1.0.0 (https://github.com/{RepoOwner}/{RepoName})";
+        $"{RepoOwner}/{RepoName}/1.1.0 (https://github.com/{RepoOwner}/{RepoName})";
     public const string ManifestPathEnvVar = "ULTIRPG_MANIFEST_PATH";
     public const string FabricMetaBaseUrl = "https://meta.fabricmc.net/v2";
 }
