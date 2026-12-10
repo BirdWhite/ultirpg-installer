@@ -59,6 +59,19 @@ public sealed class ManifestServiceTests
             .Where(v => !string.Equals(v, "key.keyboard.unknown", StringComparison.Ordinal))
             .ToList();
         Assert.Equal(boundKeyValues.Count, boundKeyValues.Distinct(StringComparer.Ordinal).Count());
+
+        Assert.Equal(8, manifest.Files.Count);
+        foreach (ExtraFileEntry file in manifest.Files)
+        {
+            Assert.Equal("journeymap/config/6.0", file.TargetDir);
+            Assert.True(file.Overwrite);
+            Assert.False(file.Optional);
+            Assert.StartsWith(
+                "https://raw.githubusercontent.com/UltiRPG/ultirpg-installer/main/presets/journeymap/config/6.0/",
+                file.Url,
+                StringComparison.Ordinal);
+            Assert.Matches(new Regex("^[0-9a-f]{64}$"), file.Sha256);
+        }
     }
 
     [Fact]

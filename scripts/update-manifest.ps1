@@ -19,6 +19,7 @@ $existingGameOptions = [ordered]@{
     lang     = "ko_kr"
     guiScale = "4"
 }
+$existingFiles = @()
 if (Test-Path $OutputPath) {
     try {
         $existingManifest = Get-Content -Path $OutputPath -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -29,8 +30,11 @@ if (Test-Path $OutputPath) {
         }
         $existingGameOptions["lang"] = "ko_kr"
         $existingGameOptions["guiScale"] = "4"
+        if ($existingManifest.files) {
+            $existingFiles = @($existingManifest.files)
+        }
     } catch {
-        Write-Warning "Failed to read existing gameOptions from ${OutputPath}: $_"
+        Write-Warning "Failed to read existing manifest options/files from ${OutputPath}: $_"
     }
 }
 
@@ -171,7 +175,7 @@ $manifest = [ordered]@{
     }
     gameOptions         = $existingGameOptions
     mods                = $modsResult
-    files               = @()
+    files               = $existingFiles
 }
 
 $outputDir = Split-Path -Parent $OutputPath

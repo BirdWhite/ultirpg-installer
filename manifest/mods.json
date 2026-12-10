@@ -1,6 +1,6 @@
 {
     "schemaVersion":  1,
-    "generatedAt":  "2026-12-10T09:24:00Z",
+    "generatedAt":  "2026-12-10T12:20:00Z",
     "minecraftVersion":  "1.21.1",
     "fabricLoaderVersion":  "0.20.1",
     "profile":  {
@@ -246,6 +246,117 @@
                  }
              ],
     "files":  [
-
+                  {
+                      "id":  "journeymap-config-core",
+                      "name":  "JourneyMap 설정 (journeymap.core.config)",
+                      "description":  "JourneyMap 6.0 권장 기본 설정 프리셋",
+                      "targetDir":  "journeymap/config/6.0",
+                      "filename":  "journeymap.core.config",
+                      "url":  "https://raw.githubusercontent.com/UltiRPG/ultirpg-installer/main/presets/journeymap/config/6.0/journeymap.core.config",
+                      "size":  2874,
+                      "sha256":  "4f3f0d8e2b07fb117ffe9e692969541d7721ebabb057aec3bfee02d5ce359b2f",
+                      "sha512":  "",
+                      "optional":  false,
+                      "defaultEnabled":  true,
+                      "overwrite":  true
+                  },
+                  {
+                      "id":  "journeymap-config-fullmap",
+                      "name":  "JourneyMap 설정 (journeymap.fullmap.config)",
+                      "description":  "JourneyMap 6.0 권장 기본 설정 프리셋",
+                      "targetDir":  "journeymap/config/6.0",
+                      "filename":  "journeymap.fullmap.config",
+                      "url":  "https://raw.githubusercontent.com/UltiRPG/ultirpg-installer/main/presets/journeymap/config/6.0/journeymap.fullmap.config",
+                      "size":  1347,
+                      "sha256":  "9e09d00be6c91a88ae83d17486600f02f30c1dde8ffb3c707052903c4368be10",
+                      "sha512":  "",
+                      "optional":  false,
+                      "defaultEnabled":  true,
+                      "overwrite":  true
+                  },
+                  {
+                      "id":  "journeymap-config-minimap",
+                      "name":  "JourneyMap 설정 (journeymap.minimap.config)",
+                      "description":  "JourneyMap 6.0 권장 기본 설정 프리셋",
+                      "targetDir":  "journeymap/config/6.0",
+                      "filename":  "journeymap.minimap.config",
+                      "url":  "https://raw.githubusercontent.com/UltiRPG/ultirpg-installer/main/presets/journeymap/config/6.0/journeymap.minimap.config",
+                      "size":  2350,
+                      "sha256":  "73241b239638687622f06aedb03e01bcb2f5125fe54f9129547a9f95e93bf731",
+                      "sha512":  "",
+                      "optional":  false,
+                      "defaultEnabled":  true,
+                      "overwrite":  true
+                  },
+                  {
+                      "id":  "journeymap-config-minimap2",
+                      "name":  "JourneyMap 설정 (journeymap.minimap2.config)",
+                      "description":  "JourneyMap 6.0 권장 기본 설정 프리셋",
+                      "targetDir":  "journeymap/config/6.0",
+                      "filename":  "journeymap.minimap2.config",
+                      "url":  "https://raw.githubusercontent.com/UltiRPG/ultirpg-installer/main/presets/journeymap/config/6.0/journeymap.minimap2.config",
+                      "size":  2355,
+                      "sha256":  "e31002d38b335317c508f32d3c7772f2410596fac8fc8c9ef41b38b62dfe2fb0",
+                      "sha512":  "",
+                      "optional":  false,
+                      "defaultEnabled":  true,
+                      "overwrite":  true
+                  },
+                  {
+                      "id":  "journeymap-config-rendering",
+                      "name":  "JourneyMap 설정 (journeymap.rendering.config)",
+                      "description":  "JourneyMap 6.0 권장 기본 설정 프리셋",
+                      "targetDir":  "journeymap/config/6.0",
+                      "filename":  "journeymap.rendering.config",
+                      "url":  "https://raw.githubusercontent.com/UltiRPG/ultirpg-installer/main/presets/journeymap/config/6.0/journeymap.rendering.config",
+                      "size":  661,
+                      "sha256":  "cb4c91982f5c770cb89f62ffb8272b9db980ddb3728c2c581899bbf1303a891d",
+                      "sha512":  "",
+                      "optional":  false,
+                      "defaultEnabled":  true,
+                      "overwrite":  true
+                  },
+                  {
+                      "id":  "journeymap-config-topo",
+                      "name":  "JourneyMap 설정 (journeymap.topo.config)",
+                      "description":  "JourneyMap 6.0 권장 기본 설정 프리셋",
+                      "targetDir":  "journeymap/config/6.0",
+                      "filename":  "journeymap.topo.config",
+                      "url":  "https://raw.githubusercontent.com/UltiRPG/ultirpg-installer/main/presets/journeymap/config/6.0/journeymap.topo.config",
+                      "size":  1263,
+                      "sha256":  "bfe720f5ebc0b94d9f57806cc8f88ca374981c18f162361726d75ef0bbcc200d",
+                      "sha512":  "",
+                      "optional":  false,
+                      "defaultEnabled":  true,
+                      "overwrite":  true
+                  },
+                  {
+                      "id":  "journeymap-config-waypoint",
+                      "name":  "JourneyMap 설정 (journeymap.waypoint.config)",
+                      "description":  "JourneyMap 6.0 권장 기본 설정 프리셋",
+                      "targetDir":  "journeymap/config/6.0",
+                      "filename":  "journeymap.waypoint.config",
+                      "url":  "https://raw.githubusercontent.com/UltiRPG/ultirpg-installer/main/presets/journeymap/config/6.0/journeymap.waypoint.config",
+                      "size":  1423,
+                      "sha256":  "c07455da9daf0b8f64668f1555c4d74663103a34b6a2917d5f8fcae509da9613",
+                      "sha512":  "",
+                      "optional":  false,
+                      "defaultEnabled":  true,
+                      "overwrite":  true
+                  },
+                  {
+                      "id":  "journeymap-config-webmap",
+                      "name":  "JourneyMap 설정 (journeymap.webmap.config)",
+                      "description":  "JourneyMap 6.0 권장 기본 설정 프리셋",
+                      "targetDir":  "journeymap/config/6.0",
+                      "filename":  "journeymap.webmap.config",
+                      "url":  "https://raw.githubusercontent.com/UltiRPG/ultirpg-installer/main/presets/journeymap/config/6.0/journeymap.webmap.config",
+                      "size":  152,
+                      "sha256":  "f4c9022a369f7a0118376027a1b5ac78f8560267f375b8c0c80ac39c28be9706",
+                      "sha512":  "",
+                      "optional":  false,
+                      "defaultEnabled":  true,
+                      "overwrite":  true
+                  }
               ]
 }
