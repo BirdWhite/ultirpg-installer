@@ -2,7 +2,7 @@ namespace UltiRpgInstaller.Constants;
 
 public static class AppConstants
 {
-    public const string RepoOwner = "BirdWhite";
+    public const string RepoOwner = "UltiRPG";
     public const string RepoName = "ultirpg-installer";
     public const string UserAgent =
         $"{RepoOwner}/{RepoName}/1.0.0 (https://github.com/{RepoOwner}/{RepoName})";

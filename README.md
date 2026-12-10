@@ -7,7 +7,7 @@ Minecraft 1.21.1 (**Fabric 0.20.1**) 기반 **얼티메이트 RPG** 서버 유�
 ## 유저용 설치 안내
 
 ### 1. 다운로드 및 실행
-1. [GitHub Releases](https://github.com/BirdWhite/ultirpg-installer/releases/latest)에서 **`UltiRpgInstaller.exe`**를 다운로드합니다. (Windows 10/11 기본 내장 `.NET Framework 4.8` 기반 단일 실행 파일로 별도 런타임이나 Java 설치가 필요 없습니다.)
+1. [GitHub Releases](https://github.com/UltiRPG/ultirpg-installer/releases/latest)에서 **`UltiRpgInstaller.exe`**를 다운로드합니다. (Windows 10/11 기본 내장 `.NET Framework 4.8` 기반 단일 실행 파일로 별도 런타임이나 Java 설치가 필요 없습니다.)
 2. 실행 시 Windows SmartScreen("Windows의 PC 보호") 창이 뜨면 **추가 정보 → 실행**을 클릭합니다.
 3. 설치 전 **공식 마인크래프트 런처가 켜져 있다면 완전히 종료**합니다.
 

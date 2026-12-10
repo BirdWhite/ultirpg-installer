@@ -1,4 +1,4 @@
-param(
+﻿param(
     [string]$MinecraftVersion = "1.21.1",
     [string]$OutputPath = ""
 )
@@ -12,7 +12,7 @@ if ([string]::IsNullOrWhiteSpace($OutputPath)) {
 }
 
 $Headers = @{
-    "User-Agent" = "BirdWhite/ultirpg-installer/1.0.0 (https://github.com/BirdWhite/ultirpg-installer)"
+    "User-Agent" = "UltiRPG/ultirpg-installer/1.0.0 (https://github.com/UltiRPG/ultirpg-installer)"
 }
 
 Write-Host "[1/3] Querying Fabric Meta API for Minecraft $MinecraftVersion..."
