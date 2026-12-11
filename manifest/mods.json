@@ -1,6 +1,6 @@
 {
     "schemaVersion":  1,
-    "generatedAt":  "2026-12-10T12:42:25Z",
+    "generatedAt":  "2026-12-11T08:18:56Z",
     "minecraftVersion":  "1.21.1",
     "fabricLoaderVersion":  "0.20.1",
     "profile":  {
@@ -104,14 +104,14 @@
                  {
                      "id":  "ultirpg-client",
                      "name":  "UltiRPG Client",
-                     "description":  "전용 스킬·메뉴 단축키 모드",
+                     "description":  "전용 스킬·메뉴 단축키 및 6슬롯 스킬 HUD 모드",
                      "category":  "required",
                      "defaultEnabled":  true,
                      "version":  "0.1.0",
                      "filename":  "ultirpg-client.jar",
                      "url":  "https://github.com/UltiRPG/ultirpg-client/releases/latest/download/ultirpg-client.jar",
-                     "size":  8915,
-                     "sha256":  "0c319d41c93ff6ca0352c8c3186d68df91e51d7e8f44260a733ec33512a8e357",
+                     "size":  22820,
+                     "sha256":  "5162d9159f9013260a89b141d2a3f582b7bc055f912afc9219bdf568db17f59c",
                      "sha512":  ""
                  },
                  {
